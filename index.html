@@ -123,6 +123,26 @@
     }
     .action-pdm-btn:hover { background:#e9d5ff; transform:scale(1.03); }
 
+    .action-history-btn {
+      background:#fef3c7; color:#92400e; border:1px solid #fde68a; border-radius:8px; padding:0.25rem 0.6rem;
+      font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.2s ease;
+    }
+    .action-history-btn:hover { background:#fde68a; transform:scale(1.03); }
+
+    /* PESTAÑAS INTERNAS PDM */
+    .subtabs-bar {
+      display: inline-flex; background: #e2e8f0; padding: 0.3rem; border-radius: 12px; gap: 0.3rem; margin-bottom: 1rem;
+    }
+    .subtab-btn {
+      border: none; background: transparent; color: #475569; font-weight: 700; font-size: 0.85rem;
+      padding: 0.55rem 1.1rem; border-radius: 9px; cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .subtab-btn:hover { color: #0f172a; }
+    .subtab-btn.active {
+      background: white; color: #005ac7; box-shadow: 0 2px 8px rgba(15,23,42,0.1);
+    }
+
     .surface { 
       background:white; border:1px solid var(--line); border-radius:16px; 
       box-shadow:0 8px 30px rgba(20,43,62,.045); padding:1.5rem; transition:transform 0.3s ease, box-shadow 0.3s ease;
@@ -181,6 +201,11 @@
     .vacias-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #b2ebd9; }
     .vacias-pills { display:flex; flex-wrap:wrap; gap:0.5rem; }
     .vacia-loc-pill { background:white; border:1px solid #93dcc6; border-radius:8px; padding:0.3rem 0.6rem; font-size:0.8rem; font-weight:700; color:#08765e; }
+
+    .b18-cargadas-card {
+      background:#e0f2fe; border:1px solid #bae6fd; border-radius:12px; padding:0.9rem 1.25rem;
+      margin-top:0.85rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    }
     
     .check-label { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.82rem; font-weight:700; cursor:pointer; color:#172b40; user-select:none; }
     .check-label input { width:16px; height:16px; accent-color:var(--teal); cursor:pointer; }
@@ -218,6 +243,9 @@
       background:#eef6ff; border:1px solid #c7d2fe; border-radius:12px; padding:0.75rem 1.25rem;
       display:inline-flex; align-items:center; gap:0.75rem; font-weight:700; color:#1e40af; margin-bottom:1rem;
     }
+    .counter-badge.vacia { background:#ddf6ef; border-color:#93dcc6; color:#08765e; }
+    .counter-badge.cargada { background:#fffbeb; border-color:#fde68a; color:#b45309; }
+    .counter-badge.historico { background:#f3e8ff; border-color:#d8b4fe; color:#6b21a8; }
 
     .toast-container { position:fixed; top:20px; right:20px; z-index:2000; display:flex; flex-direction:column; gap:0.5rem; }
     .toast {
@@ -467,6 +495,7 @@
               </div>
               <div style="font-weight:800; font-size:0.85rem; color:#65778b; margin-bottom:0.5rem;">Desglose de Cajas Vacías por Ubicación</div>
               <div id="msm-vacias-container"></div>
+              <div id="msm-b18-cargadas-container"></div>
             </div>
 
             <div class="surface module-card nldc">
@@ -486,6 +515,7 @@
               </div>
               <div style="font-weight:800; font-size:0.85rem; color:#65778b; margin-bottom:0.5rem;">Desglose de Cajas Vacías por Ubicación</div>
               <div id="nldc-vacias-container"></div>
+              <div id="nldc-b18-cargadas-container"></div>
             </div>
           </div>
         </section>
@@ -522,19 +552,47 @@
 
         <!-- Table View -->
         <section id="table-view" style="display:none;">
-          <div id="module-counter" class="counter-badge" style="display:none;">
-            <span style="font-size:1.2rem;">📦</span>
-            <div>
-              <span style="font-size:0.8rem; text-transform:uppercase; color:#3b82f6; display:block;" id="module-counter-label">Registros en Módulo</span>
-              <strong id="module-count-num" style="font-size:1.4rem; color:#1e3a8a;">0</strong>
+          <!-- SUBPESTAÑAS EXCLUSIVAS DEL MÓDULO PDM -->
+          <div id="pdm-subtabs-wrap" style="display:none;">
+            <div class="subtabs-bar">
+              <button type="button" class="subtab-btn active" data-pdm-tab="activas">📦 Cajas Activas (<span id="pdm-tab-activas-count">0</span>)</button>
+              <button type="button" class="subtab-btn" data-pdm-tab="historico">📜 Histórico PDM (<span id="pdm-tab-historico-count">0</span>)</button>
             </div>
           </div>
 
-          <div id="movimientos-counter" class="counter-badge" style="display:none;">
-            <span style="font-size:1.2rem;">🔄</span>
-            <div>
-              <span style="font-size:0.8rem; text-transform:uppercase; color:#3b82f6; display:block;">Movimientos Realizados</span>
-              <strong id="movimientos-count-num" style="font-size:1.4rem; color:#1e3a8a;">0</strong>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <div id="module-counter" class="counter-badge" style="display:none;">
+              <span style="font-size:1.2rem;">📦</span>
+              <div>
+                <span style="font-size:0.8rem; text-transform:uppercase; color:#3b82f6; display:block;" id="module-counter-label">Registros en Módulo</span>
+                <strong id="module-count-num" style="font-size:1.4rem; color:#1e3a8a;">0</strong>
+              </div>
+            </div>
+
+            <!-- CONTADORES DE VACÍAS Y CARGADAS PARA PDM -->
+            <div id="pdm-status-counters" style="display:none; gap:0.75rem; flex-wrap:wrap;">
+              <div class="counter-badge vacia">
+                <span style="font-size:1.2rem;">🟢</span>
+                <div>
+                  <span style="font-size:0.78rem; text-transform:uppercase; display:block;">PDM Vacías</span>
+                  <strong id="pdm-vacias-count-num" style="font-size:1.4rem;">0</strong>
+                </div>
+              </div>
+              <div class="counter-badge cargada">
+                <span style="font-size:1.2rem;">🟡</span>
+                <div>
+                  <span style="font-size:0.78rem; text-transform:uppercase; display:block;">PDM Cargadas</span>
+                  <strong id="pdm-cargadas-count-num" style="font-size:1.4rem;">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="movimientos-counter" class="counter-badge" style="display:none;">
+              <span style="font-size:1.2rem;">🔄</span>
+              <div>
+                <span style="font-size:0.8rem; text-transform:uppercase; color:#3b82f6; display:block;">Movimientos Realizados</span>
+                <strong id="movimientos-count-num" style="font-size:1.4rem; color:#1e3a8a;">0</strong>
+              </div>
             </div>
           </div>
 
@@ -585,6 +643,7 @@
           <label style="font-weight:700; font-size:0.85rem;">Ubicación</label>
           <select id="location" class="field">
             <option value="Venus">Venus</option>
+            <option value="B18">B18</option>
             <option value="Milton">Milton</option>
             <option value="ISC">ISC</option>
             <option value="McKinney">McKinney</option>
@@ -813,7 +872,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // USUARIOS Y CONTRASEÑAS AUTORIZADAS (PDM IE ACTUALIZADO)
+    // USUARIOS Y CONTRASEÑAS AUTORIZADAS
     const AUTHORIZED_USERS = {
       "Erick M": "reportevenus",
       "Alejandro G": "medline2026",
@@ -940,6 +999,8 @@
 
     let recorridoDataMap = {};
     let pdmBoxesList = [];
+    let pdmHistoryList = [];
+    let pdmSubTab = 'activas';
     let rampasMap = {};
     let html5QrCodeScanner = null;
 
@@ -958,6 +1019,7 @@
 
     const locationColors = {
       'Venus': '#078779',
+      'B18': '#0284c7',
       'Milton': '#42658d',
       'ISC': '#e19a68',
       'McKinney': '#8f7ac8',
@@ -975,19 +1037,32 @@
       return null;
     }
 
+    function getElapsedDaysCount(timestampMillis) {
+      if (!timestampMillis) return 0;
+      const ts = typeof timestampMillis === 'number'
+        ? timestampMillis
+        : (timestampMillis.toMillis ? timestampMillis.toMillis() : Number(timestampMillis));
+      if (!ts || isNaN(ts)) return 0;
+
+      const startDate = new Date(ts);
+      const todayDate = new Date();
+      startDate.setHours(0, 0, 0, 0);
+      todayDate.setHours(0, 0, 0, 0);
+
+      const diffDays = Math.round((todayDate - startDate) / (1000 * 60 * 60 * 24));
+      return diffDays < 0 ? 0 : diffDays;
+    }
+
     function formatElapsedTime(timestampMillis) {
-      if (!timestampMillis) return '0 días';
-      const now = Date.now();
-      let diffMs = now - timestampMillis;
-      if (diffMs < 0) diffMs = 0;
+      if (!timestampMillis) return '⏱️ 0 días';
+      const days = getElapsedDaysCount(timestampMillis);
+      return days === 1 ? '⏱️ 1 día' : `⏱️ ${days} días`;
+    }
 
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-      if (days === 1) {
-        return `⏱️ 1 día`;
-      } else {
-        return `⏱️ ${days} días`;
-      }
+    function toDatetimeLocalValue(timestampMillis) {
+      const d = timestampMillis ? new Date(timestampMillis) : new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     const savedUser = localStorage.getItem('medline_user');
@@ -1084,6 +1159,14 @@
       }
     });
 
+    // COLECCIÓN INDEPENDIENTE PARA HISTÓRICO DE CAJAS PDM
+    onSnapshot(collection(db, "pdm_history"), (snapshot) => {
+      pdmHistoryList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      if (view === 'PDM' || view === 'dashboard') {
+        render();
+      }
+    });
+
     onSnapshot(collection(db, "daily_tours"), (snapshot) => {
       recorridoDataMap = {};
       snapshot.docs.forEach(doc => {
@@ -1104,7 +1187,64 @@
       }
     });
 
-    // BLINDAJE DE ESTATUS "STORAGE": Evita que recorridos o movimientos borren el estatus storage
+    // MOVER CAJA PDM AL HISTÓRICO INDEPENDIENTE (SE QUITA DE LA LISTA PRINCIPAL)
+    async function movePdmBoxToHistory(pdmId) {
+      if (isReadOnlyUser()) return;
+      const item = pdmBoxesList.find(x => x.id === pdmId);
+      if (!item) return;
+
+      if (!confirm(`¿Enviar la caja PDM ${item.number} al Histórico?\n\nDejará de aparecer en la lista principal de Cajas PDM.`)) {
+        return;
+      }
+
+      const nowStr = new Date().toLocaleString('es-MX');
+      const nowTs = Date.now();
+      const histDocId = `PDMHIST_${item.number}_${nowTs}`;
+
+      const batch = writeBatch(db);
+      batch.set(doc(db, "pdm_history", histDocId), {
+        number: item.number,
+        comments: item.comments || '',
+        status: item.status || 'vacia',
+        registeredDatetime: item.datetime || '—',
+        registeredTimestamp: item.timestamp || nowTs,
+        archivedDatetime: nowStr,
+        archivedTimestamp: nowTs,
+        archivedBy: currentUser || 'Sistema',
+        recordedBy: item.recordedBy || 'Sistema'
+      });
+      batch.delete(doc(db, "pdm_boxes", pdmId));
+      await batch.commit();
+
+      showToast(`Caja ${item.number} enviada al Histórico PDM`);
+    }
+
+    // RESTAURAR CAJA DESDE HISTÓRICO A CAJAS ACTIVAS PDM
+    async function restorePdmBoxFromHistory(histId) {
+      if (isReadOnlyUser()) return;
+      const item = pdmHistoryList.find(x => x.id === histId);
+      if (!item) return;
+
+      const nowTs = Date.now();
+      const nowStr = new Date().toLocaleString('es-MX');
+      const restoredDocId = `PDM_${item.number}_${nowTs}`;
+
+      const batch = writeBatch(db);
+      batch.set(doc(db, "pdm_boxes", restoredDocId), {
+        number: item.number,
+        comments: item.comments || '',
+        status: item.status || 'vacia',
+        datetime: item.registeredDatetime && item.registeredDatetime !== '—' ? item.registeredDatetime : nowStr,
+        timestamp: item.registeredTimestamp || nowTs,
+        recordedBy: currentUser || 'Sistema'
+      });
+      batch.delete(doc(db, "pdm_history", histId));
+      await batch.commit();
+
+      showToast(`Caja ${item.number} restaurada a Cajas PDM activas`);
+    }
+
+    // BLINDAJE DE ESTATUS "STORAGE" Y PRESERVACIÓN DE CONTADOR
     async function updateGlobalStatusInFirebase(num, mod, newSt, commentsVal, locationVal, forceStorageOverride = false) {
       if (isReadOnlyUser()) return;
       const batch = writeBatch(db);
@@ -1117,18 +1257,24 @@
         matchingBoxes.forEach(b => {
           const currentSt = (b.status || '').toLowerCase();
           
-          // Si la caja está en STORAGE y no se solicitó explícitamente cambiarla desde el módulo directo, conservar STORAGE
           if (currentSt === 'storage' && newSt !== 'storage' && !forceStorageOverride) {
             const safeUpdate = {};
             if (locationVal) safeUpdate.location = locationVal;
             if (commentsVal && commentsVal !== 'Reportado desde sistema') safeUpdate.comments = commentsVal;
+            if (!b.lastUpdatedTimestamp) safeUpdate.lastUpdatedTimestamp = nowTs;
             if (Object.keys(safeUpdate).length > 0) {
               batch.update(doc(db, "boxes", b.id), safeUpdate);
             }
             return;
           }
 
-          const updateObj = { status: newSt, lastUpdatedTimestamp: nowTs };
+          const statusChanged = currentSt !== (newSt || '').toLowerCase();
+          const locationChanged = locationVal && (b.location || 'Venus') !== locationVal;
+          const nextTimestamp = (statusChanged || locationChanged || !b.lastUpdatedTimestamp)
+            ? nowTs
+            : b.lastUpdatedTimestamp;
+
+          const updateObj = { status: newSt, lastUpdatedTimestamp: nextTimestamp };
           if (locationVal) updateObj.location = locationVal;
           if (newSt === 'mantenimiento') {
             updateObj.mantenimientoDate = b.mantenimientoDate || nowStr;
@@ -1269,13 +1415,10 @@
     }
 
     function renderInactivityAlert() {
-      const now = Date.now();
-      const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-
       const inactiveBoxes = boxes.filter(b => {
         const isCargada = (b.status || '').toLowerCase() === 'cargada';
         if (!isCargada || !b.lastUpdatedTimestamp) return false;
-        return (now - b.lastUpdatedTimestamp) > THREE_DAYS_MS;
+        return getElapsedDaysCount(b.lastUpdatedTimestamp) > 3;
       });
 
       const totalInactive = inactiveBoxes.length;
@@ -1293,7 +1436,7 @@
         <div style="display:flex; align-items:center; gap:1rem;">
           <div style="background:#ffedd5; border-radius:12px; padding:0.75rem; font-size:1.5rem;">⚠️</div>
           <div>
-            <div style="font-size:0.8rem; font-weight:800; color:#ea580c; text-transform:uppercase;">Alerta: Cajas Cargadas Inactivas (> 3 Días)</div>
+            <div style="font-size:0.8rem; font-weight:800; color:#ea580c; text-transform:uppercase;">Alerta: Cajas Cargadas Inactivas (&gt; 3 Días)</div>
             <div style="font-size:1.1rem; font-weight:800; color:#172b40; margin-top:0.1rem;">
               ${totalInactive} ${totalInactive === 1 ? 'caja en estatus CARGADA lleva' : 'cajas en estatus CARGADA llevan'} más de 3 días sin movimiento
             </div>
@@ -1305,7 +1448,6 @@
       `;
     }
 
-    // ESQUEMA DE ANDENES DE RAMPAS (26 AL 39)
     function renderRampas() {
       const container = document.getElementById('rampas-container');
       container.innerHTML = '';
@@ -1438,8 +1580,9 @@
 
     function renderPdmSummary() {
       const totalPdm = pdmBoxesList.length;
-      const vaciasPdm = pdmBoxesList.filter(b => (b.status || 'vacia') === 'vacia').length;
-      const cargadasPdm = pdmBoxesList.filter(b => b.status === 'cargada').length;
+      const vaciasPdm = pdmBoxesList.filter(b => (b.status || 'vacia').toLowerCase() === 'vacia').length;
+      const cargadasPdm = pdmBoxesList.filter(b => (b.status || '').toLowerCase() === 'cargada').length;
+      const historicoPdm = pdmHistoryList.length;
 
       const card = document.getElementById('pdm-summary-card');
       card.innerHTML = `
@@ -1448,7 +1591,7 @@
           <div>
             <div style="font-size:0.8rem; font-weight:800; color:#6b21a8; text-transform:uppercase;">Módulo Cajas PDM</div>
             <div style="font-size:1.1rem; font-weight:800; color:#172b40; margin-top:0.1rem;">
-              ${totalPdm} ${totalPdm === 1 ? 'caja registrada' : 'cajas registradas'} en PDM
+              ${totalPdm} ${totalPdm === 1 ? 'caja activa' : 'cajas activas'} en PDM
             </div>
           </div>
         </div>
@@ -1456,6 +1599,7 @@
         <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
           <div class="maint-stat-pill" style="background:#f0fdf4; border-color:#bbf7d0; color:#166534;">🟢 Vacías: <strong>${vaciasPdm}</strong></div>
           <div class="maint-stat-pill" style="background:#fffbeb; border-color:#fde68a; color:#b45309;">🟡 Cargadas: <strong>${cargadasPdm}</strong></div>
+          <div class="maint-stat-pill" style="background:#f3e8ff; border-color:#d8b4fe; color:#6b21a8;">📜 Histórico: <strong>${historicoPdm}</strong></div>
         </div>
       `;
     }
@@ -1570,7 +1714,40 @@
           </div>
         </div>
       `;
+
+      const b18CargadasList = list.filter(b =>
+        (b.location || '').trim().toUpperCase() === 'B18' &&
+        (b.status || '').toLowerCase() === 'cargada'
+      );
+      const b18CargadasCount = b18CargadasList.length;
+      const b18BoxesPreview = b18CargadasList.length > 0
+        ? b18CargadasList.map(b => `<span style="background:white; border:1px solid #7dd3fc; border-radius:6px; padding:0.15rem 0.45rem; font-size:0.75rem; font-weight:800; color:#0369a1;">📦 ${b.number}</span>`).join(' ')
+        : `<span style="font-size:0.75rem; color:#0369a1; font-weight:600;">Ninguna caja cargada en B18</span>`;
+
+      const b18Container = document.getElementById(prefix + '-b18-cargadas-container');
+      b18Container.innerHTML = `
+        <div class="b18-cargadas-card">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; color:#0369a1; text-transform:uppercase;">📍 Ubicación B18 + Cargadas</div>
+            <div style="font-size:0.78rem; font-weight:600; color:#172b40; margin-bottom:0.4rem;">Cajas ubicadas en B18 con estatus cargada</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">${b18BoxesPreview}</div>
+          </div>
+          <div style="text-align:right; shrink:0;">
+            <strong style="font-size:1.6rem; font-weight:800; color:#0284c7;">${b18CargadasCount}</strong>
+            <div style="font-size:0.72rem; font-weight:700; color:#0369a1;">cajas</div>
+          </div>
+        </div>
+      `;
     }
+
+    // EVENTOS DE SUBPESTAÑAS PDM
+    document.querySelectorAll('.subtab-btn').forEach(btn => {
+      btn.onclick = function() {
+        pdmSubTab = this.getAttribute('data-pdm-tab');
+        sortColumn = null;
+        renderTable();
+      };
+    });
 
     function renderTable() {
       const readOnly = isReadOnlyUser();
@@ -1578,6 +1755,7 @@
       const isMov = view === 'movimientos';
       const isMaint = view === 'mantenimiento';
       const isPdm = view === 'PDM';
+      const isPdmHistory = isPdm && pdmSubTab === 'historico';
       const isPlacas = view === 'placas';
       const isModuleView = view === 'MSM' || view === 'NLDC';
 
@@ -1586,11 +1764,36 @@
       const search = document.getElementById('search').value.toLowerCase();
       const counterBadge = document.getElementById('movimientos-counter');
       const moduleCounterBadge = document.getElementById('module-counter');
+      const pdmSubtabsWrap = document.getElementById('pdm-subtabs-wrap');
+      const pdmStatusCounters = document.getElementById('pdm-status-counters');
       const clearBtn = document.getElementById('clear-button');
       const whatsappBtn = document.getElementById('whatsapp-button');
       const resetRecorridoBtn = document.getElementById('reset-recorrido-button');
       const scanQrBtn = document.getElementById('scan-qr-button');
       const printQrBtn = document.getElementById('print-qr-button');
+
+      // CONTROL DE SUBPESTAÑAS Y CONTADORES PDM
+      if (isPdm) {
+        pdmSubtabsWrap.style.display = 'block';
+        document.getElementById('pdm-tab-activas-count').textContent = pdmBoxesList.length;
+        document.getElementById('pdm-tab-historico-count').textContent = pdmHistoryList.length;
+        document.querySelectorAll('.subtab-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-pdm-tab') === pdmSubTab);
+        });
+
+        if (!isPdmHistory) {
+          const pdmVacias = pdmBoxesList.filter(b => (b.status || 'vacia').toLowerCase() === 'vacia').length;
+          const pdmCargadas = pdmBoxesList.filter(b => (b.status || '').toLowerCase() === 'cargada').length;
+          pdmStatusCounters.style.display = 'inline-flex';
+          document.getElementById('pdm-vacias-count-num').textContent = pdmVacias;
+          document.getElementById('pdm-cargadas-count-num').textContent = pdmCargadas;
+        } else {
+          pdmStatusCounters.style.display = 'none';
+        }
+      } else {
+        pdmSubtabsWrap.style.display = 'none';
+        pdmStatusCounters.style.display = 'none';
+      }
 
       const getArrow = (colKey) => sortColumn === colKey ? (sortAsc ? ' ▲' : ' ▼') : ' ⇅';
 
@@ -1598,6 +1801,16 @@
       if (isRecorrido) {
         columns = [
           { key: 'caja', label: 'Caja / Placas / Módulo / Comentarios' }
+        ];
+      } else if (isPdmHistory) {
+        columns = [
+          { key: 'number', label: 'Número de Caja' },
+          { key: 'comments', label: 'Comentarios' },
+          { key: 'status', label: 'Último Estatus' },
+          { key: 'registeredDatetime', label: 'Fecha Registro Original' },
+          { key: 'archivedDatetime', label: 'Fecha Enviado al Histórico' },
+          { key: 'archivedBy', label: 'Enviado Por' },
+          ...(readOnly ? [] : [{ key: null, label: 'Acciones' }])
         ];
       } else if (isPdm) {
         columns = [
@@ -1669,6 +1882,8 @@
       scanQrBtn.style.display = (isRecorrido && !readOnly) ? 'inline-flex' : 'none';
       printQrBtn.style.display = (isRecorrido || isPlacas) ? 'inline-flex' : 'none';
 
+      moduleCounterBadge.classList.toggle('historico', isPdmHistory);
+
       if (isMov) {
         counterBadge.style.display = 'inline-flex';
         moduleCounterBadge.style.display = 'none';
@@ -1676,7 +1891,9 @@
       } else if (isModuleView || isPdm) {
         counterBadge.style.display = 'none';
         moduleCounterBadge.style.display = 'inline-flex';
-        document.getElementById('module-counter-label').textContent = `Total Registros Módulo ${view}`;
+        document.getElementById('module-counter-label').textContent = isPdmHistory
+          ? 'Total en Histórico PDM'
+          : isPdm ? 'Total Activas PDM' : `Total Registros Módulo ${view}`;
       } else if (isPlacas || isRecorrido) {
         counterBadge.style.display = 'none';
         moduleCounterBadge.style.display = 'inline-flex';
@@ -1691,6 +1908,8 @@
       let dataset = [];
       if (isRecorrido) {
         dataset = getMergedRecorridoList();
+      } else if (isPdmHistory) {
+        dataset = pdmHistoryList;
       } else if (isPdm) {
         dataset = pdmBoxesList;
       } else if (isMov) {
@@ -1728,6 +1947,8 @@
                (x.operator && x.operator.toLowerCase().includes(search)) ||
                (x.requestedBy && x.requestedBy.toLowerCase().includes(search)) ||
                (x.recordedBy && x.recordedBy.toLowerCase().includes(search)) ||
+               (x.archivedBy && x.archivedBy.toLowerCase().includes(search)) ||
+               (x.archivedDatetime && x.archivedDatetime.toLowerCase().includes(search)) ||
                (x.datetime && x.datetime.toLowerCase().includes(search)) ||
                (x.placasInfo && x.placasInfo.toLowerCase().includes(search));
       });
@@ -1794,21 +2015,54 @@
           tbody.appendChild(tr);
         });
 
+      } else if (isPdmHistory) {
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="${readOnly ? 6 : 7}" style="text-align:center; padding:2rem; color:#64748b; font-weight:600;">No hay cajas archivadas en el Histórico PDM.</td></tr>`;
+        } else {
+          filtered.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong style="font-size:1.05rem; color:#6b21a8;">📜 ${item.number}</strong></td>
+              <td>${item.comments || '—'}</td>
+              <td><span class="pill pill-${item.status || 'vacia'}">${item.status || 'vacia'}</span></td>
+              <td><span style="font-size:0.8rem; font-weight:600; color:#64748b;">${item.registeredDatetime || '—'}</span></td>
+              <td><span style="font-size:0.82rem; font-weight:800; color:#6b21a8; background:#f3e8ff; padding:0.25rem 0.55rem; border-radius:8px;">📅 ${item.archivedDatetime || '—'}</span></td>
+              <td><span class="user-tag-subtle">👤 ${item.archivedBy || 'Sistema'}</span></td>
+              ${readOnly ? '' : `
+              <td>
+                <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                  <button type="button" class="action-btn restore-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">↩️ Restaurar</button>
+                  <button type="button" class="danger delete-pdm-hist-btn" data-id="${item.id}" data-num="${item.number}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">🗑️ Eliminar</button>
+                </div>
+              </td>`}
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
       } else if (isPdm) {
         filtered.forEach(item => {
           const tr = document.createElement('tr');
           const elapsedTimeStr = formatElapsedTime(item.timestamp);
           const userTag = item.recordedBy ? `<span class="user-tag-subtle" title="Registrado por">👤 ${item.recordedBy}</span>` : '';
+          const currentPdmSt = (item.status || 'vacia').toLowerCase();
 
           tr.innerHTML = `
             <td><strong style="font-size:1.05rem; color:#005ac7;">📦 ${item.number}</strong></td>
             <td>${item.comments || '—'}</td>
-            <td><span class="pill pill-${item.status || 'vacia'}">${item.status || 'vacia'}</span></td>
+            <td><span class="pill pill-${currentPdmSt}">${currentPdmSt}</span></td>
             <td><span style="font-size:0.8rem; font-weight:700; color:#475569;">${item.datetime || '—'}</span></td>
-            <td><span class="timer-badge ${readOnly ? '' : 'open-timer-btn'}" data-id="${item.id}" data-type="pdm" data-num="${item.number}">${elapsedTimeStr}</span></td>
+            <td><span class="timer-badge ${readOnly ? '' : 'open-timer-btn'}" data-id="${item.id}" data-type="pdm" data-num="${item.number}" data-ts="${item.timestamp || ''}">${elapsedTimeStr}</span></td>
             ${readOnly ? '' : `
             <td>
               <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <select class="field pdm-st-select" data-id="${item.id}" style="padding:0.2rem; width:auto; font-size:0.8rem; margin-top:0;">
+                  <option value="vacia" ${currentPdmSt==='vacia'?'selected':''}>vacia</option>
+                  <option value="cargada" ${currentPdmSt==='cargada'?'selected':''}>cargada</option>
+                  <option value="mantenimiento" ${currentPdmSt==='mantenimiento'?'selected':''}>mantenimiento</option>
+                  <option value="storage" ${currentPdmSt==='storage'?'selected':''}>storage</option>
+                </select>
+                <button type="button" class="action-history-btn archive-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">📜 Al Histórico</button>
                 <button type="button" class="secondary edit-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">✏️ Editar</button>
                 <button type="button" class="danger delete-pdm-btn" data-id="${item.id}" data-num="${item.number}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">🗑️ Eliminar</button>
                 ${userTag}
@@ -1839,8 +2093,6 @@
           }
         });
         const seenNumbers = new Set();
-        const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-        const nowMs = Date.now();
 
         filtered.forEach(item => {
           const tr = document.createElement('tr');
@@ -1882,14 +2134,14 @@
                     </td>`;
           } else {
             const isCargada = (item.status || '').toLowerCase() === 'cargada';
-            const isWarning = isCargada && item.lastUpdatedTimestamp && (nowMs - item.lastUpdatedTimestamp) > THREE_DAYS_MS;
+            const isWarning = isCargada && item.lastUpdatedTimestamp && getElapsedDaysCount(item.lastUpdatedTimestamp) > 3;
             const timerBadgeClass = isWarning ? 'timer-badge timer-badge-warning' : 'timer-badge';
 
             html += `<td><span class="pill pill-${item.status}">${item.status}</span></td>`;
             html += `<td>${item.location || 'Venus'}</td>`;
             html += `<td>${item.comments || '—'}</td>`;
             html += `<td><span style="font-weight:700; color:#0e9f94;">${item.placasInfo}</span></td>`;
-            html += `<td><span class="${timerBadgeClass} ${readOnly ? '' : 'open-timer-btn'}" data-id="${item.id}" data-type="box" data-num="${item.number}">${formatElapsedTime(item.lastUpdatedTimestamp)}</span></td>`;
+            html += `<td><span class="${timerBadgeClass} ${readOnly ? '' : 'open-timer-btn'}" data-id="${item.id}" data-type="box" data-num="${item.number}" data-ts="${item.lastUpdatedTimestamp || ''}">${formatElapsedTime(item.lastUpdatedTimestamp)}</span></td>`;
           }
           
           if (!readOnly) {
@@ -1983,10 +2235,11 @@
             const targetId = e.currentTarget.getAttribute('data-id');
             const targetType = e.currentTarget.getAttribute('data-type');
             const num = e.currentTarget.getAttribute('data-num');
+            const currentTs = Number(e.currentTarget.getAttribute('data-ts')) || Date.now();
 
             activeTimerBox = { id: targetId, type: targetType, number: num };
             document.getElementById('timer-box-num').textContent = num;
-            document.getElementById('custom-timer-input').value = '';
+            document.getElementById('custom-timer-input').value = toDatetimeLocalValue(currentTs);
             document.getElementById('timer-edit-modal').style.display = 'flex';
           };
         });
@@ -1998,7 +2251,45 @@
           };
         });
 
-        if (isPdm) {
+        if (isPdmHistory) {
+          document.querySelectorAll('.restore-pdm-btn').forEach(btn => {
+            btn.onclick = async function(e) {
+              const histId = e.target.getAttribute('data-id');
+              await restorePdmBoxFromHistory(histId);
+            };
+          });
+
+          document.querySelectorAll('.delete-pdm-hist-btn').forEach(b => {
+            b.onclick = async function() {
+              const docId = this.getAttribute('data-id');
+              const num = this.getAttribute('data-num');
+              if (confirm(`¿Deseas eliminar permanentemente del Histórico PDM la caja ${num}?`)) {
+                await deleteDoc(doc(db, "pdm_history", docId));
+                showToast(`Registro histórico de caja ${num} eliminado`);
+              }
+            };
+          });
+        } else if (isPdm) {
+          document.querySelectorAll('.pdm-st-select').forEach(s => {
+            s.onchange = async function(e) {
+              const docId = e.target.getAttribute('data-id');
+              const newSt = e.target.value;
+              await setDoc(doc(db, "pdm_boxes", docId), {
+                status: newSt,
+                timestamp: Date.now(),
+                recordedBy: currentUser || 'Sistema'
+              }, { merge: true });
+              showToast(`Estatus PDM actualizado a ${newSt}`);
+            };
+          });
+
+          document.querySelectorAll('.archive-pdm-btn').forEach(btn => {
+            btn.onclick = async function(e) {
+              const pdmId = e.target.getAttribute('data-id');
+              await movePdmBoxToHistory(pdmId);
+            };
+          });
+
           document.querySelectorAll('.edit-pdm-btn').forEach(btn => {
             btn.onclick = function(e) {
               const pdmId = e.target.getAttribute('data-id');
@@ -2154,7 +2445,11 @@
             } else {
               const targetDoc = boxes.find(x => x.id === docId);
               if (targetDoc) {
-                await setDoc(doc(db, "boxes", docId), { status: newSt, recordedBy: currentUser || 'Sistema' }, { merge: true });
+                await setDoc(doc(db, "boxes", docId), {
+                  status: newSt,
+                  lastUpdatedTimestamp: Date.now(),
+                  recordedBy: currentUser || 'Sistema'
+                }, { merge: true });
                 updateGlobalStatusInFirebase(targetDoc.number, targetDoc.module, newSt, targetDoc.comments, targetDoc.location, true);
               }
             }
@@ -2423,7 +2718,7 @@
       }
 
       document.getElementById('box-number').disabled = false;
-      document.getElementById('location-field-group').style.display = 'block';
+      document.getElementById('location-field-group').style.display = view === 'PDM' ? 'none' : 'block';
       document.getElementById('module-auto-hint').style.display = 'none';
       document.getElementById('storage-alert-box').style.display = 'none';
       document.getElementById('delete-box-section').style.display = 'none';
@@ -2466,21 +2761,24 @@
       const comm = document.getElementById('comments').value.trim();
       const st = document.getElementById('status').value;
       const isMovView = view === 'movimientos';
+      const nowTs = Date.now();
 
       if (view === 'PDM') {
-        const pdmDocId = `PDM_${num}_${Date.now()}`;
+        const pdmDocId = `PDM_${num}_${nowTs}`;
         await setDoc(doc(db, "pdm_boxes", pdmDocId), {
           number: num,
           comments: comm,
           status: st,
           datetime: new Date().toLocaleString('es-MX'),
-          timestamp: Date.now(),
+          timestamp: nowTs,
           recordedBy: currentUser || 'Sistema'
         });
+        pdmSubTab = 'activas';
         showToast(`Caja ${num} agregada al inventario PDM`);
       } else {
         const collectionName = isMovView ? 'movements' : 'boxes';
-        const docId = editingDocId || (isMovView ? `MOV_${mod}_${num}_${Date.now()}` : `${mod}_${num}`);
+        const docId = editingDocId || (isMovView ? `MOV_${mod}_${num}_${nowTs}` : `${mod}_${num}`);
+        const existingBox = !isMovView ? boxes.find(b => b.id === docId) : null;
 
         const payload = { 
           number: num, 
@@ -2491,12 +2789,19 @@
           recordedBy: currentUser || 'Sistema'
         };
 
+        if (!isMovView) {
+          const statusOrLocChanged = !existingBox || existingBox.status !== st || existingBox.location !== loc;
+          payload.lastUpdatedTimestamp = statusOrLocChanged
+            ? nowTs
+            : (existingBox.lastUpdatedTimestamp || nowTs);
+        }
+
         if (isMovView) {
           payload.type = document.getElementById('movement-type').value;
           payload.operator = document.getElementById('movement-operator').value.trim() || '—';
           payload.requestedBy = document.getElementById('movement-requested-by').value.trim() || '—';
           payload.datetime = document.getElementById('movement-datetime').value.trim() || new Date().toLocaleString('es-MX');
-          payload.timestamp = Date.now();
+          payload.timestamp = nowTs;
         }
 
         if (st === 'mantenimiento') {
@@ -2505,7 +2810,6 @@
 
         await setDoc(doc(db, collectionName, docId), payload, { merge: true });
         
-        // Si se guardó directamente en el inventario (no movimientos), permitir cambio libre de/hacia storage
         updateGlobalStatusInFirebase(num, mod, st, comm, loc, !isMovView);
         showToast(`Registro guardado (${num} - Módulo: ${mod})`);
       }
@@ -2560,6 +2864,16 @@
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Recorrido');
         XLSX.writeFile(wb, `recorrido-diario-${todayDate}.xlsx`);
+
+      } else if (view === 'PDM' && pdmSubTab === 'historico') {
+        const headers = ['Número de Caja', 'Comentarios', 'Último Estatus', 'Fecha Registro Original', 'Fecha Enviado al Histórico', 'Enviado Por'];
+        const rows = pdmHistoryList.map(r => [
+          r.number, r.comments || '', r.status || 'vacia', r.registeredDatetime || '', r.archivedDatetime || '', r.archivedBy || 'Sistema'
+        ]);
+        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Historico PDM');
+        XLSX.writeFile(wb, `historico-pdm-${todayDate}.xlsx`);
 
       } else if (view === 'PDM') {
         const headers = ['Número de Caja', 'Comentarios', 'Estatus', 'Fecha de Registro', 'Antigüedad en Días', 'Registrado Por'];
