@@ -123,26 +123,144 @@
     }
     .action-pdm-btn:hover { background:#e9d5ff; transform:scale(1.03); }
 
-    .action-history-btn {
-      background:#fef3c7; color:#92400e; border:1px solid #fde68a; border-radius:8px; padding:0.25rem 0.6rem;
-      font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.2s ease;
+    /* ============================================================
+       DISEÑO TARJETAS SUPERIORES UNIFICADO (PDM, MSM Y NLDC)
+       ============================================================ */
+    .pdm-subtabs-bar {
+      display: inline-flex; background: #e2e8f0; padding: 0.3rem; border-radius: 10px; gap: 0.3rem; margin-bottom: 1rem;
     }
-    .action-history-btn:hover { background:#fde68a; transform:scale(1.03); }
-
-    /* PESTAÑAS INTERNAS PDM */
-    .subtabs-bar {
-      display: inline-flex; background: #e2e8f0; padding: 0.3rem; border-radius: 12px; gap: 0.3rem; margin-bottom: 1rem;
-    }
-    .subtab-btn {
+    .pdm-subtab-btn {
       border: none; background: transparent; color: #475569; font-weight: 700; font-size: 0.85rem;
-      padding: 0.55rem 1.1rem; border-radius: 9px; cursor: pointer; transition: all 0.2s ease;
+      padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
       display: inline-flex; align-items: center; gap: 0.45rem;
     }
-    .subtab-btn:hover { color: #0f172a; }
-    .subtab-btn.active {
-      background: white; color: #005ac7; box-shadow: 0 2px 8px rgba(15,23,42,0.1);
+    .pdm-subtab-btn:hover { color: #0f172a; }
+    .pdm-subtab-btn.active { background: white; color: #005eb8; box-shadow: 0 2px 8px rgba(15,23,42,0.1); }
+
+    .pdm-cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px; margin: 4px 0 18px;
+    }
+    .pdm-stat {
+      background: white; border: 1px solid #dce5ed; border-top: 3px solid var(--stat-color, #475569);
+      border-radius: 9px; padding: 16px 18px; text-align: left; color: #45627b; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pdm-stat:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,43,62,0.06); }
+    .pdm-stat strong { display: block; font-size: 28px; margin-top: 6px; color: var(--stat-text, var(--stat-color, #475569)); font-weight: 800; }
+    .pdm-stat.active { outline: 2px solid #005eb8; background: #fafcff; }
+    
+    /* Colores tarjetas PDM */
+    .pdm-stat[data-filter="Todos"] { --stat-color: #005eb8; }
+    .pdm-stat[data-filter="Importación"] { --stat-color: #527DB5; }
+    .pdm-stat[data-filter="Vacía"] { --stat-color: #B9E5F5; --stat-text: #075985; }
+    .pdm-stat[data-filter="Asignada"] { --stat-color: #7543A5; }
+    .pdm-stat[data-filter="Exportación"] { --stat-color: #087EAE; }
+
+    /* Colores tarjetas MSM y NLDC */
+    .pdm-stat[data-filter="vacia"] { --stat-color: #0e9f94; --stat-text: #08765e; }
+    .pdm-stat[data-filter="cargada"] { --stat-color: #f59e0b; --stat-text: #b45309; }
+    .pdm-stat[data-filter="mantenimiento"] { --stat-color: #ef4444; --stat-text: #b91c1c; }
+    .pdm-stat[data-filter="storage"] { --stat-color: #7543A5; --stat-text: #6b21a8; }
+
+    .pdm-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pdm-tools input { flex: 1; min-width: 200px; border: 1px solid #d5dfe8; border-radius: 8px; padding: 10px 12px; background: white; }
+    .pdm-tools select { border: 1px solid #d5dfe8; border-radius: 8px; padding: 10px 12px; background: white; font-weight: 600; color: #243447; }
+
+    .pdm-pill { display: inline-block; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .pdm-pill.imp { background: #527DB5; color: #FFFFFF; }
+    .pdm-pill.vac { background: #B9E5F5; color: #075985; }
+    .pdm-pill.assigned { background: #EEE5FA; color: #7543A5; }
+    .pdm-pill.exp { background: #087EAE; color: #FFFFFF; }
+
+    .pdm-age-pill { display: inline-block; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 0; cursor: pointer; }
+    .pdm-age-pill.green { background: #EFF3F6; color: #536477; }
+    .pdm-age-pill.yellow { background: #FFF2D9; color: #95621A; }
+    .pdm-age-pill.red { background: #FCE8E8; color: #B42318; }
+
+    .pdm-expo-note { display: block; color: #7543A5; font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .pdm-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pdm-btn { cursor: pointer; background: #eaf0f4; color: #17324e; font-weight: 700; border: 1px solid #d5dfe8; border-radius: 6px; padding: 6px 11px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 4px; transition: 0.15s; }
+    .pdm-btn:hover { filter: brightness(0.95); }
+    .pdm-btn.primary { background: #005eb8; color: white; border-color: #005eb8; box-shadow: none; }
+    .pdm-btn.assignbtn { background: #eee5fa; color: #7543a5; border-color: #ddd0f5; }
+    .pdm-btn.retirebtn { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    .pdm-note-footer { color: #61768a; font-size: 12px; line-height: 1.6; margin-top: 14px; }
+
+    /* ============================================================
+       MÓDULO ESCRITORIO (PROCESADOR TIPO WORD)
+       ============================================================ */
+    .escritorio-layout {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+    }
+    @media(min-width: 960px) {
+      .escritorio-layout { grid-template-columns: 280px 1fr; }
+    }
+    .escritorio-sidebar {
+      background: white; border: 1px solid var(--line); border-radius: 16px; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.75rem; height: fit-content;
+    }
+    .doc-list-item {
+      padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc;
+      cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .doc-list-item:hover { background: #eff6ff; border-color: #bfdbfe; }
+    .doc-list-item.active { background: #eff6ff; border-color: #005ac7; border-left: 4px solid #005ac7; }
+    .doc-list-title { font-weight: 800; font-size: 0.88rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doc-list-meta { font-size: 0.72rem; color: #64748b; display: flex; justify-content: space-between; align-items: center; }
+
+    .word-container {
+      background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(20,43,62,.045); display: flex; flex-direction: column;
+    }
+    .word-header-bar {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; background: #f8fafc;
+    }
+    .word-title-input {
+      font-size: 1.2rem; font-weight: 800; color: #00205b; border: 1px solid transparent;
+      background: transparent; padding: 0.35rem 0.6rem; border-radius: 8px; flex: 1; min-width: 220px;
+    }
+    .word-title-input:focus { outline: none; background: white; border-color: #005ac7; }
+
+    .word-toolbar {
+      display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; padding: 0.6rem 1.25rem;
+      background: #f1f5f9; border-bottom: 1px solid var(--line);
+    }
+    .tool-btn {
+      background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.35rem 0.65rem;
+      font-size: 0.82rem; font-weight: 700; color: #1e293b; cursor: pointer; transition: 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 32px;
+    }
+    .tool-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .tool-select {
+      background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.32rem 0.5rem;
+      font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer;
+    }
+    .toolbar-sep { width: 1px; height: 22px; background: #cbd5e1; margin: 0 0.25rem; }
+
+    .word-page-wrap {
+      background: #e2e8f0; padding: 1.5rem 1rem; display: flex; justify-content: center; min-height: 540px;
+    }
+    .word-sheet {
+      background: white; width: 100%; max-width: 820px; min-height: 620px; padding: 2.5rem 3rem;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.12); border-radius: 4px; outline: none;
+      font-size: 15px; line-height: 1.65; color: #1e293b;
+    }
+    @media(max-width: 640px) {
+      .word-sheet { padding: 1.5rem 1.25rem; }
+    }
+    .word-sheet:empty:before {
+      content: attr(data-placeholder); color: #94a3b8; pointer-events: none; display: block;
+    }
+    .word-sheet h1 { font-size: 1.6rem; color: #00205b; margin-bottom: 0.6rem; }
+    .word-sheet h2 { font-size: 1.25rem; color: #005ac7; margin-bottom: 0.5rem; }
+    .word-sheet ul, .word-sheet ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+    .word-statusbar {
+      padding: 0.55rem 1.25rem; background: #f8fafc; border-top: 1px solid var(--line);
+      font-size: 0.78rem; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
+    /* ESTILOS GENERALES DEL SISTEMA */
     .surface { 
       background:white; border:1px solid var(--line); border-radius:16px; 
       box-shadow:0 8px 30px rgba(20,43,62,.045); padding:1.5rem; transition:transform 0.3s ease, box-shadow 0.3s ease;
@@ -174,9 +292,9 @@
 
     .table-wrap { overflow-x:auto; background:white; border:1px solid var(--line); border-radius:16px; margin-top:1rem; }
     table { width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem; }
-    th, td { padding:12px 16px; border-bottom:1px solid var(--line); transition:background 0.2s; }
+    th, td { padding:13px 16px; border-bottom:1px solid var(--line); transition:background 0.2s; }
     tr:hover td { background:rgba(0,0,0,0.02); }
-    th { background:#f5f8fa; color:#627488; font-size:0.72rem; text-transform:uppercase; font-weight:800; cursor:pointer; user-select:none; }
+    th { background:#f1f5f8; color:#526e86; font-size:0.72rem; text-transform:uppercase; font-weight:800; cursor:pointer; user-select:none; white-space:nowrap; }
     th:hover { background:#e2e8f0; color:#1e293b; }
 
     .field { width:100%; border:1px solid #ccd9e2; border-radius:8px; padding:10px 12px; margin-top:4px; transition:border 0.2s, box-shadow 0.2s; }
@@ -243,9 +361,6 @@
       background:#eef6ff; border:1px solid #c7d2fe; border-radius:12px; padding:0.75rem 1.25rem;
       display:inline-flex; align-items:center; gap:0.75rem; font-weight:700; color:#1e40af; margin-bottom:1rem;
     }
-    .counter-badge.vacia { background:#ddf6ef; border-color:#93dcc6; color:#08765e; }
-    .counter-badge.cargada { background:#fffbeb; border-color:#fde68a; color:#b45309; }
-    .counter-badge.historico { background:#f3e8ff; border-color:#d8b4fe; color:#6b21a8; }
 
     .toast-container { position:fixed; top:20px; right:20px; z-index:2000; display:flex; flex-direction:column; gap:0.5rem; }
     .toast {
@@ -296,13 +411,13 @@
 
     /* CONTADOR BOTÓN INTERACTIVO */
     .timer-badge {
-      display:inline-flex; align-items:center; gap:0.3rem; background:#f0fdf4; border:1px solid #86efac; color:#166534;
-      font-size:0.8rem; font-weight:800; padding:0.3rem 0.65rem; border-radius:8px; cursor:pointer;
-      transition:all 0.2s ease; user-select:none;
+      display:inline-flex; align-items:center; gap:0.3rem; background:#EFF3F6; border:0; color:#536477;
+      font-size:0.78rem; font-weight:700; padding:0.32rem 0.7rem; border-radius:20px; cursor:pointer;
+      transition:all 0.2s ease; user-select:none; white-space:nowrap;
     }
-    .timer-badge:hover { background:#dcfce7; transform:scale(1.04); box-shadow:0 2px 6px rgba(22,101,52,0.15); }
-    .timer-badge-warning { background:#fff7ed; border-color:#fdba74; color:#c2410c; }
-    .timer-badge-warning:hover { background:#ffedd5; }
+    .timer-badge:hover { filter: brightness(0.95); transform:scale(1.03); }
+    .timer-badge-yellow { background:#FFF2D9; color:#95621A; }
+    .timer-badge-warning { background:#FCE8E8; color:#B42318; }
 
     /* TARJETAS QR */
     .qr-grid-container { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap:1rem; padding:1rem; }
@@ -366,6 +481,8 @@
       body * { visibility: hidden; }
       #qr-modal, #qr-modal * { visibility: visible; }
       #qr-modal { position: absolute; left: 0; top: 0; width: 100%; background: white; padding:0; }
+      body.printing-escritorio #word-sheet, body.printing-escritorio #word-sheet * { visibility: visible; }
+      body.printing-escritorio #word-sheet { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; padding: 1cm; }
       .no-print { display: none !important; }
       .qr-grid-container { grid-template-columns: repeat(3, 1fr); gap:0.5rem; }
     }
@@ -441,7 +558,8 @@
           <button type="button" class="nav-button" data-view="recorrido"><span>📱</span> Recorrido diario</button>
           <button type="button" class="nav-button" data-view="MSM"><span>🏢</span> Módulo MSM</button>
           <button type="button" class="nav-button" data-view="NLDC"><span>🏭</span> Módulo NLDC</button>
-          <button type="button" class="nav-button" data-view="PDM"><span>📦</span> Cajas PDM</button>
+          <button type="button" class="nav-button" data-view="PDM"><span>▣</span> Cajas PDM</button>
+          <button type="button" class="nav-button" data-view="escritorio"><span>📝</span> Escritorio</button>
           <button type="button" class="nav-button" data-view="mantenimiento"><span>🛠️</span> Mantenimiento</button>
           <button type="button" class="nav-button" data-view="movimientos"><span>🔄</span> Movimientos Diarios</button>
           <button type="button" class="nav-button" data-view="placas"><span>📋</span> Reporte de placas general</button>
@@ -466,7 +584,9 @@
           <div style="font-size:0.75rem; font-weight:800; color:#005ac7; text-transform:uppercase;">Medline Operations</div>
           <h1 id="view-title" style="font-size:1.75rem; font-weight:800;">Dashboard Resumen</h1>
         </div>
-        <button id="open-form" class="primary edit-only">+ Registrar caja</button>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="open-form" class="primary edit-only" style="background:#005eb8;">＋ Registrar caja</button>
+        </div>
       </header>
 
       <main>
@@ -535,7 +655,6 @@
               </div>
             </div>
 
-            <!-- PORCENTAJE DE OCUPACIÓN -->
             <div class="occupancy-bar-container">
               <div class="occupancy-header">
                 <span>Porcentaje de Ocupación General</span>
@@ -550,40 +669,120 @@
           </div>
         </section>
 
-        <!-- Table View -->
-        <section id="table-view" style="display:none;">
-          <!-- SUBPESTAÑAS EXCLUSIVAS DEL MÓDULO PDM -->
-          <div id="pdm-subtabs-wrap" style="display:none;">
-            <div class="subtabs-bar">
-              <button type="button" class="subtab-btn active" data-pdm-tab="activas">📦 Cajas Activas (<span id="pdm-tab-activas-count">0</span>)</button>
-              <button type="button" class="subtab-btn" data-pdm-tab="historico">📜 Histórico PDM (<span id="pdm-tab-historico-count">0</span>)</button>
+        <!-- MÓDULO CAJAS PDM -->
+        <section id="pdm-view" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:0.75rem;">
+            <div class="pdm-subtabs-bar" style="margin-bottom:0;">
+              <button type="button" class="pdm-subtab-btn active" data-pdm-tab="activas">▣ Inventario Activo (<span id="pdm-tab-activas-count">0</span>)</button>
+              <button type="button" class="pdm-subtab-btn" data-pdm-tab="historico">📜 Histórico PDM (<span id="pdm-tab-historico-count">0</span>)</button>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" id="pdm-export-btn" class="pdm-btn">📥 Exportar Excel</button>
+              <button type="button" id="pdm-new-btn" class="pdm-btn primary edit-only" style="padding:0.65rem 1.1rem; font-size:0.9rem;">＋ Nueva caja</button>
             </div>
           </div>
 
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+          <div id="pdm-cards-container" class="pdm-cards-grid"></div>
+
+          <div class="pdm-tools">
+            <input id="pdm-search" placeholder="Buscar caja, SPOT, exportación o comentario…">
+            <select id="pdm-filter">
+              <option value="Todos">Todos</option>
+              <option value="Importación">Importación</option>
+              <option value="Vacía">Vacía</option>
+              <option value="Asignada">Asignada</option>
+              <option value="Exportación">Exportación</option>
+            </select>
+          </div>
+
+          <div class="table-wrap" style="margin-top:0;">
+            <table style="min-width:850px;">
+              <thead><tr id="pdm-heads"></tr></thead>
+              <tbody id="pdm-body"></tbody>
+            </table>
+          </div>
+
+          <footer class="pdm-note-footer" id="pdm-footer-note">
+            Antigüedad: <span class="pdm-age-pill green">0–3 días</span> <span class="pdm-age-pill yellow">4–6 días</span> <span class="pdm-age-pill red">7+ días</span> · Clic en los días para consultar el ingreso.
+          </footer>
+        </section>
+
+        <!-- MÓDULO ESCRITORIO (TIPO WORD) -->
+        <section id="escritorio-view" style="display:none;">
+          <div class="escritorio-layout">
+            <div class="escritorio-sidebar">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:800; font-size:0.95rem; color:#00205b;">📁 Mis Documentos</span>
+                <button type="button" id="new-doc-btn" class="primary edit-only" style="padding:0.4rem 0.75rem; font-size:0.8rem; border-radius:8px;">＋ Nuevo</button>
+              </div>
+              <input id="doc-search-input" class="field" style="padding:0.5rem 0.75rem; font-size:0.82rem;" placeholder="Buscar nota...">
+              <div id="escritorio-docs-list" style="display:flex; flex-direction:column; gap:0.5rem; max-height:520px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="word-container">
+              <div class="word-header-bar">
+                <input id="word-doc-title" class="word-title-input" placeholder="Título del documento o minuta...">
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <span id="word-save-status" style="font-size:0.78rem; font-weight:700; color:#0e9f94;">✓ Sincronizado</span>
+                  <button type="button" id="word-save-btn" class="primary edit-only" style="padding:0.45rem 0.9rem; font-size:0.82rem; border-radius:8px;">💾 Guardar</button>
+                  <button type="button" id="word-print-btn" class="secondary" style="font-size:0.82rem;">🖨️ Imprimir</button>
+                  <button type="button" id="word-delete-btn" class="danger edit-only" style="font-size:0.82rem;">🗑️ Eliminar</button>
+                </div>
+              </div>
+
+              <div class="word-toolbar edit-only" id="word-toolbar">
+                <select class="tool-select" id="word-heading-select" title="Estilo de párrafo">
+                  <option value="P">Texto normal</option>
+                  <option value="H1">Título 1</option>
+                  <option value="H2">Título 2</option>
+                </select>
+                <select class="tool-select" id="word-fontsize-select" title="Tamaño de letra">
+                  <option value="3">Normal</option>
+                  <option value="2">Pequeña</option>
+                  <option value="4">Mediana</option>
+                  <option value="5">Grande</option>
+                </select>
+                <div class="toolbar-sep"></div>
+                <button type="button" class="tool-btn" data-cmd="bold" title="Negrita"><b>N</b></button>
+                <button type="button" class="tool-btn" data-cmd="italic" title="Cursiva"><i>K</i></button>
+                <button type="button" class="tool-btn" data-cmd="underline" title="Subrayado"><u>S</u></button>
+                <button type="button" class="tool-btn" data-cmd="strikeThrough" title="Tachado"><s>T</s></button>
+                <div class="toolbar-sep"></div>
+                <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Lista con viñetas">• Lista</button>
+                <button type="button" class="tool-btn" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+                <div class="toolbar-sep"></div>
+                <button type="button" class="tool-btn" data-cmd="justifyLeft" title="Alinear a la izquierda">⬅</button>
+                <button type="button" class="tool-btn" data-cmd="justifyCenter" title="Centrar">⬌</button>
+                <button type="button" class="tool-btn" data-cmd="justifyRight" title="Alinear a la derecha">➡</button>
+                <div class="toolbar-sep"></div>
+                <button type="button" class="tool-btn" id="word-highlight-btn" title="Resaltar en amarillo" style="background:#fef08a;">🖍️ Resaltar</button>
+                <button type="button" class="tool-btn" id="word-insert-date-btn" title="Insertar fecha y hora">📅 Fecha</button>
+                <button type="button" class="tool-btn" data-cmd="removeFormat" title="Limpiar formato">🧹 Limpiar</button>
+              </div>
+
+              <div class="word-page-wrap">
+                <div id="word-sheet" class="word-sheet" contenteditable="true" data-placeholder="Escribe aquí tus notas importantes, pendientes del turno, acuerdos o recordatorios..."></div>
+              </div>
+
+              <div class="word-statusbar">
+                <span id="word-meta-info">Sin edición reciente</span>
+                <span id="word-char-count">0 palabras · 0 caracteres</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Table View (MSM, NLDC, Recorrido, Mantenimiento, Movimientos, Placas) -->
+        <section id="table-view" style="display:none;">
+          <!-- Tarjetas superiores estilo PDM para MSM y NLDC -->
+          <div id="module-cards-container" class="pdm-cards-grid" style="display:none;"></div>
+
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
             <div id="module-counter" class="counter-badge" style="display:none;">
               <span style="font-size:1.2rem;">📦</span>
               <div>
                 <span style="font-size:0.8rem; text-transform:uppercase; color:#3b82f6; display:block;" id="module-counter-label">Registros en Módulo</span>
                 <strong id="module-count-num" style="font-size:1.4rem; color:#1e3a8a;">0</strong>
-              </div>
-            </div>
-
-            <!-- CONTADORES DE VACÍAS Y CARGADAS PARA PDM -->
-            <div id="pdm-status-counters" style="display:none; gap:0.75rem; flex-wrap:wrap;">
-              <div class="counter-badge vacia">
-                <span style="font-size:1.2rem;">🟢</span>
-                <div>
-                  <span style="font-size:0.78rem; text-transform:uppercase; display:block;">PDM Vacías</span>
-                  <strong id="pdm-vacias-count-num" style="font-size:1.4rem;">0</strong>
-                </div>
-              </div>
-              <div class="counter-badge cargada">
-                <span style="font-size:1.2rem;">🟡</span>
-                <div>
-                  <span style="font-size:0.78rem; text-transform:uppercase; display:block;">PDM Cargadas</span>
-                  <strong id="pdm-cargadas-count-num" style="font-size:1.4rem;">0</strong>
-                </div>
               </div>
             </div>
 
@@ -596,29 +795,143 @@
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
-            <input id="search" class="field" style="max-width:300px;" placeholder="Buscar caja, placas, estado...">
+          <div class="pdm-tools">
+            <input id="search" placeholder="Buscar caja, placas, ubicación o comentario…">
+            <select id="module-status-filter" style="display:none;">
+              <option value="Todos">Todos</option>
+              <option value="vacia">Vacía</option>
+              <option value="cargada">Cargada</option>
+              <option value="mantenimiento">Mantenimiento</option>
+              <option value="storage">Storage</option>
+            </select>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button id="scan-qr-button" class="btn-qr edit-only" style="display:none;">📷 Escanear QR</button>
               <button id="print-qr-button" class="btn-qr" style="display:none; background:#4f46e5;">🖨️ Generar Tarjetas QR</button>
               <button id="reset-recorrido-button" class="btn-reset edit-only" style="display:none;">🔄 Reiniciar Estatus</button>
               <button id="whatsapp-button" class="btn-whatsapp" style="display:none;">📲 Compartir por WhatsApp</button>
-              <button id="export-button" class="primary" style="padding:0.5rem 1rem; font-size:0.85rem;">📥 Exportar Excel</button>
+              <button id="export-button" class="pdm-btn">📥 Exportar Excel</button>
               <button id="clear-button" class="danger edit-only" style="display:none;">Vaciar Tabla</button>
             </div>
           </div>
-          <div class="table-wrap">
+
+          <div class="table-wrap" style="margin-top:0;">
             <table id="main-table">
               <thead id="table-head"></thead>
               <tbody id="table-body"></tbody>
             </table>
           </div>
+
+          <footer id="module-footer-note" class="pdm-note-footer" style="display:none;">
+            Antigüedad: <span class="pdm-age-pill green">0–3 días</span> <span class="pdm-age-pill yellow">4–6 días</span> <span class="pdm-age-pill red">7+ días (Cargada)</span> · Clic en los días para editar la fecha/hora de inicio.
+          </footer>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- MODAL CAJAS GENERAL -->
+  <!-- MODALES ESPECÍFICOS DE CAJAS PDM -->
+  <div id="pdm-edit-modal" class="modal-backdrop" style="display:none;">
+    <div class="surface modal-content" style="width:100%; max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 id="pdm-formtitle" style="font-size:1.25rem; font-weight:800; color:#005eb8;">Registrar nueva caja</h2>
+        <button type="button" class="secondary" id="close-pdm-edit-modal">✕</button>
+      </div>
+      <form id="pdm-form">
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Número de caja</label>
+          <input id="pdm-num" class="field" required maxlength="40" placeholder="Ej. 520649">
+        </div>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Estatus</label>
+          <select id="pdm-status" class="field">
+            <option value="Importación">Importación</option>
+            <option value="Vacía">Vacía</option>
+            <option value="Asignada">Asignada</option>
+            <option value="Exportación">Exportación</option>
+          </select>
+        </div>
+        <div id="pdm-expoField" style="display:none; margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Referencia de exportación</label>
+          <input id="pdm-expo" class="field" maxlength="100" placeholder="Ej. EXPO-001">
+        </div>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">SPOT</label>
+          <input id="pdm-spot" class="field" placeholder="Ej. 1073" maxlength="30">
+        </div>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Comentarios</label>
+          <textarea id="pdm-comment" class="field" rows="3" placeholder="Observaciones..."></textarea>
+        </div>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Fecha y hora de ingreso</label>
+          <input id="pdm-arrival" class="field" type="datetime-local" required>
+        </div>
+        <p style="font-size:0.78rem; color:#61768a; margin-bottom:0.5rem;">La antigüedad se conserva al cambiar estatus, SPOT o comentarios.</p>
+        <p id="pdm-error" style="color:#ad2424; font-size:0.8rem; font-weight:700;"></p>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.25rem;">
+          <button type="button" class="secondary" id="cancel-pdm-edit-btn">Cancelar</button>
+          <button type="submit" class="primary" style="background:#005eb8;">Guardar caja</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pdm-detail-modal" class="modal-backdrop" style="display:none;">
+    <div class="surface modal-content" style="width:100%; max-width:420px;">
+      <h2 style="font-size:1.2rem; font-weight:800; color:#005eb8; margin-bottom:0.75rem;">Información de ingreso</h2>
+      <p id="pdm-detailtext" style="font-size:0.92rem; line-height:1.5; color:#243447; margin-bottom:1.25rem;"></p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="primary" style="background:#005eb8;" id="close-pdm-detail-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pdm-out-modal" class="modal-backdrop" style="display:none;">
+    <div class="surface modal-content" style="width:100%; max-width:440px;">
+      <h2 style="font-size:1.2rem; font-weight:800; color:#9a3412; margin-bottom:0.75rem;">Retirar caja al Histórico</h2>
+      <p id="pdm-outtext" style="font-size:0.92rem; line-height:1.5; color:#243447; margin-bottom:1.25rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button type="button" class="secondary" id="cancel-pdm-out-btn">Cancelar</button>
+        <button type="button" class="primary" style="background:#005eb8;" id="pdm-confirmout">Confirmar salida</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pdm-assign-modal" class="modal-backdrop" style="display:none;">
+    <div class="surface modal-content" style="width:100%; max-width:440px;">
+      <form id="pdm-assignform">
+        <h2 id="pdm-assigntitle" style="font-size:1.2rem; font-weight:800; color:#7543a5; margin-bottom:0.75rem;">Asignar caja</h2>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Referencia de exportación</label>
+          <input id="pdm-assignref" class="field" required maxlength="100" placeholder="Ej. EXPO-001">
+        </div>
+        <p style="font-size:0.78rem; color:#61768a; margin-bottom:1.25rem;">Se borrará el SPOT anterior. La caja conservará su antigüedad.</p>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="secondary" id="cancel-pdm-assign-btn">Cancelar</button>
+          <button type="submit" class="primary" style="background:#005eb8;">Confirmar asignación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pdm-move-modal" class="modal-backdrop" style="display:none;">
+    <div class="surface modal-content" style="width:100%; max-width:440px;">
+      <form id="pdm-moveform">
+        <h2 id="pdm-movetitle" style="font-size:1.2rem; font-weight:800; color:#005eb8; margin-bottom:0.75rem;">Actualizar ubicación</h2>
+        <div style="margin-bottom:0.75rem;">
+          <label style="font-weight:700; font-size:0.85rem;">Nuevo SPOT</label>
+          <input id="pdm-movespot" class="field" maxlength="30" placeholder="Ej. 1081">
+        </div>
+        <p id="pdm-movenote" style="font-size:0.8rem; color:#61768a; margin-bottom:1.25rem;"></p>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="secondary" id="cancel-pdm-move-btn">Cancelar</button>
+          <button type="submit" class="primary" style="background:#005eb8;">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CAJAS GENERAL (MSM / NLDC / MOVIMIENTOS) -->
   <div id="form-modal" class="modal-backdrop" style="display:none;">
     <div class="surface modal-content" style="width:100%; max-width:500px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -885,7 +1198,6 @@
       "Martin Reyes": "casa123"
     };
 
-    // USUARIOS CON PERMISO EXCLUSIVO DE VISIBILIDAD (SOLO LECTURA)
     const READONLY_USERS = ["PDM IE"];
 
     function isReadOnlyUser() {
@@ -1001,6 +1313,18 @@
     let pdmBoxesList = [];
     let pdmHistoryList = [];
     let pdmSubTab = 'activas';
+    let pdmSort = 'arrival';
+    let pdmDir = 1;
+    let pdmEditing = null;
+    let pdmRetiring = null;
+    let pdmAssigning = null;
+    let pdmMoving = null;
+    let pdmMoveMode = '';
+
+    let escritorioDocs = [];
+    let activeEscritorioId = null;
+    let escritorioAutoSaveTimer = null;
+
     let rampasMap = {};
     let html5QrCodeScanner = null;
 
@@ -1008,7 +1332,6 @@
     let movements = [];
     let view = 'dashboard';
     let editingDocId = null;
-    let editingPdmDocId = null;
     let currentUser = null;
     let activeDamageCaja = null;
     let activeModalMode = 'comments';
@@ -1026,6 +1349,27 @@
       'PDM': '#3b82f6',
       'Otro': '#81a9d1'
     };
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function normalizePdmStatus(st) {
+      const v = (st || '').trim();
+      if (v === 'Importación' || v === 'Vacía' || v === 'Asignada' || v === 'Exportación') return v;
+      const low = v.toLowerCase();
+      if (low === 'cargada') return 'Exportación';
+      if (low === 'importacion' || low === 'importación') return 'Importación';
+      if (low === 'asignada') return 'Asignada';
+      if (low === 'exportacion' || low === 'exportación') return 'Exportación';
+      return 'Vacía';
+    }
+
+    function getPdmArrivalMs(item) {
+      return Number(item.arrival || item.timestamp || Date.now());
+    }
+
+    function getPdmAgeDays(item) {
+      return Math.max(0, Math.floor((Date.now() - getPdmArrivalMs(item)) / 86400000));
+    }
 
     function detectModuleByBoxNumber(boxNum) {
       if (!boxNum) return null;
@@ -1054,15 +1398,14 @@
     }
 
     function formatElapsedTime(timestampMillis) {
-      if (!timestampMillis) return '⏱️ 0 días';
+      if (!timestampMillis) return '◷ 0 días ▾';
       const days = getElapsedDaysCount(timestampMillis);
-      return days === 1 ? '⏱️ 1 día' : `⏱️ ${days} días`;
+      return days === 1 ? '◷ 1 día ▾' : `◷ ${days} días ▾`;
     }
 
     function toDatetimeLocalValue(timestampMillis) {
       const d = timestampMillis ? new Date(timestampMillis) : new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
 
     const savedUser = localStorage.getItem('medline_user');
@@ -1141,7 +1484,9 @@
       setTimeout(() => toast.remove(), 3000);
     }
 
+    // ============================================================
     // LISTENERS EN TIEMPO REAL CON FIREBASE
+    // ============================================================
     onSnapshot(collection(db, "boxes"), (snapshot) => {
       boxes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       render();
@@ -1153,17 +1498,47 @@
     });
 
     onSnapshot(collection(db, "pdm_boxes"), (snapshot) => {
-      pdmBoxesList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      pdmBoxesList = snapshot.docs.map(docSnap => {
+        const d = docSnap.data();
+        const st = normalizePdmStatus(d.status);
+        return {
+          docId: docSnap.id,
+          id: d.number || docSnap.id,
+          number: d.number || docSnap.id,
+          status: st,
+          spot: st === 'Asignada' ? '' : (d.spot || ''),
+          expo: d.expo || '',
+          comment: d.comment ?? d.comments ?? '',
+          arrival: getPdmArrivalMs(d),
+          recordedBy: d.recordedBy || 'Sistema'
+        };
+      });
       if (view === 'PDM' || view === 'dashboard') {
         render();
       }
     });
 
-    // COLECCIÓN INDEPENDIENTE PARA HISTÓRICO DE CAJAS PDM
     onSnapshot(collection(db, "pdm_history"), (snapshot) => {
-      pdmHistoryList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      pdmHistoryList = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
       if (view === 'PDM' || view === 'dashboard') {
         render();
+      }
+    });
+
+    onSnapshot(collection(db, "escritorio_docs"), (snapshot) => {
+      escritorioDocs = snapshot.docs
+        .map(docSnap => ({ id: docSnap.id, ...docSnap.data() }))
+        .sort((a, b) => (b.updatedTimestamp || 0) - (a.updatedTimestamp || 0));
+
+      if (!activeEscritorioId && escritorioDocs.length > 0) {
+        activeEscritorioId = escritorioDocs[0].id;
+      }
+      if (view === 'escritorio') {
+        renderEscritorioList();
+        const currentDoc = escritorioDocs.find(d => d.id === activeEscritorioId);
+        if (currentDoc && document.activeElement !== document.getElementById('word-sheet') && document.activeElement !== document.getElementById('word-doc-title')) {
+          loadEscritorioDocIntoEditor(currentDoc);
+        }
       }
     });
 
@@ -1187,64 +1562,635 @@
       }
     });
 
-    // MOVER CAJA PDM AL HISTÓRICO INDEPENDIENTE (SE QUITA DE LA LISTA PRINCIPAL)
-    async function movePdmBoxToHistory(pdmId) {
-      if (isReadOnlyUser()) return;
-      const item = pdmBoxesList.find(x => x.id === pdmId);
-      if (!item) return;
+    // ============================================================
+    // LÓGICA DEL MÓDULO CAJAS PDM
+    // ============================================================
+    function syncPdmExpoField() {
+      const st = document.getElementById('pdm-status').value;
+      const showExpo = ['Asignada', 'Exportación'].includes(st);
+      document.getElementById('pdm-expoField').style.display = showExpo ? 'block' : 'none';
+      document.getElementById('pdm-expo').required = st === 'Asignada';
+      document.getElementById('pdm-spot').disabled = st === 'Asignada';
+      if (st === 'Asignada' || (pdmEditing?.status === 'Asignada' && st === 'Exportación')) {
+        document.getElementById('pdm-spot').value = '';
+      }
+    }
 
-      if (!confirm(`¿Enviar la caja PDM ${item.number} al Histórico?\n\nDejará de aparecer en la lista principal de Cajas PDM.`)) {
+    document.getElementById('pdm-status').onchange = syncPdmExpoField;
+
+    function openPdmForm(r = null) {
+      if (isReadOnlyUser()) return;
+      pdmEditing = r;
+      document.getElementById('pdm-formtitle').textContent = r ? 'Editar caja ' + r.id : 'Registrar nueva caja';
+      document.getElementById('pdm-num').value = r?.id || '';
+      document.getElementById('pdm-num').disabled = !!r;
+      document.getElementById('pdm-status').value = r?.status || 'Importación';
+      document.getElementById('pdm-status').disabled = !r;
+      document.getElementById('pdm-expo').value = r?.expo || '';
+      syncPdmExpoField();
+      document.getElementById('pdm-spot').value = r?.status === 'Asignada' ? '' : (r?.spot || '');
+      document.getElementById('pdm-comment').value = r?.comment || '';
+      const arrMs = r?.arrival || Date.now();
+      document.getElementById('pdm-arrival').value = toDatetimeLocalValue(arrMs);
+      document.getElementById('pdm-arrival').max = toDatetimeLocalValue(Date.now());
+      document.getElementById('pdm-error').textContent = '';
+      document.getElementById('pdm-edit-modal').style.display = 'flex';
+    }
+
+    document.getElementById('pdm-new-btn').onclick = () => openPdmForm(null);
+    document.getElementById('close-pdm-edit-modal').onclick = () => document.getElementById('pdm-edit-modal').style.display = 'none';
+    document.getElementById('cancel-pdm-edit-btn').onclick = () => document.getElementById('pdm-edit-modal').style.display = 'none';
+
+    document.getElementById('pdm-form').onsubmit = async function(e) {
+      e.preventDefault();
+      if (isReadOnlyUser()) return;
+
+      const boxId = document.getElementById('pdm-num').value.trim().toUpperCase();
+      const arrivalMs = new Date(document.getElementById('pdm-arrival').value).getTime();
+      const stVal = pdmEditing ? document.getElementById('pdm-status').value : 'Importación';
+      const expoVal = document.getElementById('pdm-expo').value.trim();
+      const spotVal = document.getElementById('pdm-spot').value.trim();
+      const commentVal = document.getElementById('pdm-comment').value.trim();
+      const errEl = document.getElementById('pdm-error');
+
+      if (!boxId || (!pdmEditing && pdmBoxesList.some(r => r.id.toLowerCase() === boxId.toLowerCase())) || !Number.isFinite(arrivalMs) || arrivalMs > Date.now()) {
+        errEl.textContent = 'Verifica el número de caja (no duplicado) y la fecha de ingreso.';
+        return;
+      }
+      if (stVal === 'Asignada' && !expoVal) {
+        errEl.textContent = 'Ingresa la referencia de exportación.';
+        return;
+      }
+      if (stVal === 'Exportación' && pdmEditing?.status !== 'Exportación' && !spotVal) {
+        errEl.textContent = 'Ingresa el nuevo SPOT de exportación.';
         return;
       }
 
-      const nowStr = new Date().toLocaleString('es-MX');
+      const finalArrival = (pdmEditing && document.getElementById('pdm-arrival').value === toDatetimeLocalValue(pdmEditing.arrival))
+        ? pdmEditing.arrival
+        : arrivalMs;
+
+      const targetDocId = pdmEditing ? pdmEditing.docId : `PDM_${boxId}_${Date.now()}`;
+      await setDoc(doc(db, "pdm_boxes", targetDocId), {
+        number: boxId,
+        status: stVal,
+        expo: ['Asignada', 'Exportación'].includes(stVal) ? expoVal : '',
+        spot: stVal === 'Asignada' ? '' : spotVal,
+        comment: commentVal,
+        comments: commentVal,
+        arrival: finalArrival,
+        timestamp: finalArrival,
+        datetime: new Date(finalArrival).toLocaleString('es-MX'),
+        recordedBy: currentUser || 'Sistema'
+      }, { merge: true });
+
+      document.getElementById('pdm-edit-modal').style.display = 'none';
+      pdmSubTab = 'activas';
+      showToast(pdmEditing ? `Caja PDM ${boxId} actualizada` : `Caja PDM ${boxId} registrada`);
+    };
+
+    document.getElementById('close-pdm-detail-btn').onclick = () => document.getElementById('pdm-detail-modal').style.display = 'none';
+    document.getElementById('cancel-pdm-out-btn').onclick = () => document.getElementById('pdm-out-modal').style.display = 'none';
+    document.getElementById('cancel-pdm-assign-btn').onclick = () => document.getElementById('pdm-assign-modal').style.display = 'none';
+    document.getElementById('cancel-pdm-move-btn').onclick = () => document.getElementById('pdm-move-modal').style.display = 'none';
+
+    document.getElementById('pdm-confirmout').onclick = async function() {
+      if (isReadOnlyUser() || !pdmRetiring) return;
+      const item = pdmRetiring;
       const nowTs = Date.now();
-      const histDocId = `PDMHIST_${item.number}_${nowTs}`;
+      const nowStr = new Date().toLocaleString('es-MX');
+      const histDocId = `PDMHIST_${item.id}_${nowTs}`;
 
       const batch = writeBatch(db);
       batch.set(doc(db, "pdm_history", histDocId), {
-        number: item.number,
-        comments: item.comments || '',
-        status: item.status || 'vacia',
-        registeredDatetime: item.datetime || '—',
-        registeredTimestamp: item.timestamp || nowTs,
+        number: item.id,
+        status: item.status,
+        spot: item.spot || '',
+        expo: item.expo || '',
+        comment: item.comment || '',
+        arrival: item.arrival,
+        registeredDatetime: new Date(item.arrival).toLocaleString('es-MX'),
         archivedDatetime: nowStr,
         archivedTimestamp: nowTs,
-        archivedBy: currentUser || 'Sistema',
-        recordedBy: item.recordedBy || 'Sistema'
+        archivedBy: currentUser || 'Sistema'
       });
-      batch.delete(doc(db, "pdm_boxes", pdmId));
+      batch.delete(doc(db, "pdm_boxes", item.docId));
       await batch.commit();
 
-      showToast(`Caja ${item.number} enviada al Histórico PDM`);
-    }
+      pdmRetiring = null;
+      document.getElementById('pdm-out-modal').style.display = 'none';
+      showToast(`Caja ${item.id} retirada y enviada al Histórico PDM`);
+    };
 
-    // RESTAURAR CAJA DESDE HISTÓRICO A CAJAS ACTIVAS PDM
     async function restorePdmBoxFromHistory(histId) {
       if (isReadOnlyUser()) return;
       const item = pdmHistoryList.find(x => x.id === histId);
       if (!item) return;
 
       const nowTs = Date.now();
-      const nowStr = new Date().toLocaleString('es-MX');
+      const arrMs = Number(item.arrival || nowTs);
       const restoredDocId = `PDM_${item.number}_${nowTs}`;
 
       const batch = writeBatch(db);
       batch.set(doc(db, "pdm_boxes", restoredDocId), {
         number: item.number,
-        comments: item.comments || '',
-        status: item.status || 'vacia',
-        datetime: item.registeredDatetime && item.registeredDatetime !== '—' ? item.registeredDatetime : nowStr,
-        timestamp: item.registeredTimestamp || nowTs,
+        status: normalizePdmStatus(item.status),
+        spot: item.spot || '',
+        expo: item.expo || '',
+        comment: item.comment || item.comments || '',
+        comments: item.comment || item.comments || '',
+        arrival: arrMs,
+        timestamp: arrMs,
+        datetime: new Date(arrMs).toLocaleString('es-MX'),
         recordedBy: currentUser || 'Sistema'
       });
       batch.delete(doc(db, "pdm_history", histId));
       await batch.commit();
 
-      showToast(`Caja ${item.number} restaurada a Cajas PDM activas`);
+      showToast(`Caja ${item.number} restaurada al inventario activo PDM`);
     }
 
-    // BLINDAJE DE ESTATUS "STORAGE" Y PRESERVACIÓN DE CONTADOR
+    document.getElementById('pdm-assignform').onsubmit = async function(e) {
+      e.preventDefault();
+      if (isReadOnlyUser() || !pdmAssigning || pdmAssigning.status !== 'Vacía') return;
+      const ref = document.getElementById('pdm-assignref').value.trim();
+      if (!ref) return;
+
+      await setDoc(doc(db, "pdm_boxes", pdmAssigning.docId), {
+        status: 'Asignada',
+        expo: ref,
+        spot: '',
+        recordedBy: currentUser || 'Sistema'
+      }, { merge: true });
+
+      document.getElementById('pdm-assign-modal').style.display = 'none';
+      showToast(`Caja ${pdmAssigning.id} asignada a ${ref}`);
+      pdmAssigning = null;
+    };
+
+    document.getElementById('pdm-moveform').onsubmit = async function(e) {
+      e.preventDefault();
+      if (isReadOnlyUser() || !pdmMoving) return;
+      const expectedStatus = pdmMoveMode === 'unload' ? 'Importación' : 'Asignada';
+      if (pdmMoving.status !== expectedStatus) return;
+
+      const spot = document.getElementById('pdm-movespot').value.trim();
+      if (pdmMoveMode !== 'unassign' && !spot) return;
+
+      const nextStatus = pdmMoveMode === 'loaded' ? 'Exportación' : 'Vacía';
+      const nextExpo = pdmMoveMode === 'loaded' ? (pdmMoving.expo || '') : '';
+
+      await setDoc(doc(db, "pdm_boxes", pdmMoving.docId), {
+        spot: spot,
+        status: nextStatus,
+        expo: nextExpo,
+        recordedBy: currentUser || 'Sistema'
+      }, { merge: true });
+
+      document.getElementById('pdm-move-modal').style.display = 'none';
+      showToast(`Caja ${pdmMoving.id} actualizada a ${nextStatus}`);
+      pdmMoving = null;
+    };
+
+    document.querySelectorAll('.pdm-subtab-btn').forEach(btn => {
+      btn.onclick = function() {
+        pdmSubTab = this.getAttribute('data-pdm-tab');
+        renderPdmView();
+      };
+    });
+
+    document.getElementById('pdm-cards-container').onclick = function(e) {
+      const b = e.target.closest('[data-filter]');
+      if (b) {
+        document.getElementById('pdm-filter').value = b.dataset.filter;
+        renderPdmView();
+      }
+    };
+
+    document.getElementById('pdm-heads').onclick = function(e) {
+      const k = e.target.closest('th')?.dataset.sort;
+      if (k) {
+        pdmDir = pdmSort === k ? -pdmDir : 1;
+        pdmSort = k;
+        renderPdmView();
+      }
+    };
+
+    document.getElementById('pdm-search').oninput = renderPdmView;
+    document.getElementById('pdm-filter').onchange = renderPdmView;
+
+    document.getElementById('pdm-body').onclick = async function(e) {
+      const b = e.target.closest('[data-action]');
+      if (!b) return;
+      const action = b.dataset.action;
+
+      if (pdmSubTab === 'historico') {
+        const histId = b.dataset.id;
+        if (action === 'restore') {
+          await restorePdmBoxFromHistory(histId);
+        } else if (action === 'delete-hist') {
+          const item = pdmHistoryList.find(x => x.id === histId);
+          if (item && confirm(`¿Eliminar permanentemente del Histórico la caja ${item.number}?`)) {
+            await deleteDoc(doc(db, "pdm_history", histId));
+            showToast(`Registro histórico de caja ${item.number} eliminado`);
+          }
+        }
+        return;
+      }
+
+      const r = pdmBoxesList.find(x => x.docId === b.dataset.docid);
+      if (!r) return;
+
+      if (action === 'detail') {
+        document.getElementById('pdm-detailtext').textContent =
+          `Caja ${r.id} · Ingreso: ${new Date(r.arrival).toLocaleString('es-MX')} · Permanencia: ${getPdmAgeDays(r)} días`;
+        document.getElementById('pdm-detail-modal').style.display = 'flex';
+        return;
+      }
+
+      if (isReadOnlyUser()) return;
+
+      if (action === 'assign' && r.status === 'Vacía') {
+        pdmAssigning = r;
+        document.getElementById('pdm-assigntitle').textContent = 'Asignar caja ' + r.id;
+        document.getElementById('pdm-assignref').value = '';
+        document.getElementById('pdm-assign-modal').style.display = 'flex';
+      } else if ((['unassign', 'loaded'].includes(action) && r.status === 'Asignada') || (action === 'unload' && r.status === 'Importación')) {
+        pdmMoving = r;
+        pdmMoveMode = action;
+        document.getElementById('pdm-movetitle').textContent =
+          (pdmMoveMode === 'unload' ? 'Confirmar descarga de caja ' : pdmMoveMode === 'loaded' ? 'Confirmar carga de caja ' : 'Liberar caja ') + r.id;
+        document.getElementById('pdm-movespot').value = '';
+        document.getElementById('pdm-movespot').required = pdmMoveMode !== 'unassign';
+        document.getElementById('pdm-movenote').textContent =
+          pdmMoveMode === 'unload' ? 'Registra el nuevo SPOT de vacío. La caja quedará disponible para asignación.' :
+          pdmMoveMode === 'loaded' ? 'Registra el nuevo SPOT de exportación. Se conserva la referencia de expo.' :
+          'Se cancela la asignación. Si aún no tiene SPOT, puedes registrarlo después.';
+        document.getElementById('pdm-move-modal').style.display = 'flex';
+      } else if (action === 'edit') {
+        openPdmForm(r);
+      } else if (action === 'out') {
+        pdmRetiring = r;
+        document.getElementById('pdm-outtext').textContent =
+          `¿Confirmas la salida de la caja ${r.id} del inventario activo? Pasará al Histórico PDM con fecha de hoy.`;
+        document.getElementById('pdm-out-modal').style.display = 'flex';
+      }
+    };
+
+    function renderPdmView() {
+      const readOnly = isReadOnlyUser();
+      const isHist = pdmSubTab === 'historico';
+
+      document.getElementById('pdm-tab-activas-count').textContent = pdmBoxesList.length;
+      document.getElementById('pdm-tab-historico-count').textContent = pdmHistoryList.length;
+      document.querySelectorAll('.pdm-subtab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-pdm-tab') === pdmSubTab);
+      });
+
+      const cardsEl = document.getElementById('pdm-cards-container');
+      const filterSelect = document.getElementById('pdm-filter');
+      const footerNote = document.getElementById('pdm-footer-note');
+      const q = document.getElementById('pdm-search').value.toLowerCase();
+
+      if (isHist) {
+        cardsEl.style.display = 'none';
+        filterSelect.style.display = 'none';
+        footerNote.innerHTML = 'Histórico independiente de cajas PDM retiradas del inventario activo.';
+
+        document.getElementById('pdm-heads').innerHTML = `
+          <th>CAJA</th>
+          <th>COMENTARIOS / EXPO</th>
+          <th>ÚLTIMO ESTATUS</th>
+          <th>SPOT</th>
+          <th>INGRESO ORIGINAL</th>
+          <th>FECHA RETIRO (HISTÓRICO)</th>
+          <th>RETIRADO POR</th>
+          ${readOnly ? '' : '<th>ACCIONES</th>'}
+        `;
+
+        const list = pdmHistoryList.filter(r =>
+          [r.number, r.spot, r.comment, r.comments, r.expo, r.archivedBy, r.archivedDatetime].join(' ').toLowerCase().includes(q)
+        );
+
+        document.getElementById('pdm-body').innerHTML = list.map(r => {
+          const st = normalizePdmStatus(r.status);
+          const pillCls = st === 'Vacía' ? 'vac' : st === 'Importación' ? 'imp' : st === 'Asignada' ? 'assigned' : 'exp';
+          return `
+            <tr>
+              <td style="color:#6b21a8; font-weight:800; font-size:15px;">📜 ${esc(r.number)}</td>
+              <td>${esc(r.comment || r.comments) || '—'}${r.expo ? `<span class="pdm-expo-note">Expo: ${esc(r.expo)}</span>` : ''}</td>
+              <td><span class="pdm-pill ${pillCls}">${esc(st)}</span></td>
+              <td>${esc(r.spot) || '—'}</td>
+              <td style="font-size:0.82rem; color:#64748b;">${esc(r.registeredDatetime || '—')}</td>
+              <td><span style="background:#f3e8ff; color:#6b21a8; font-weight:800; font-size:0.8rem; padding:4px 10px; border-radius:8px;">📅 ${esc(r.archivedDatetime || '—')}</span></td>
+              <td><span class="user-tag-subtle">👤 ${esc(r.archivedBy || 'Sistema')}</span></td>
+              ${readOnly ? '' : `
+              <td>
+                <div class="pdm-actions">
+                  <button type="button" class="pdm-btn primary" data-action="restore" data-id="${r.id}">↩️ Restaurar</button>
+                  <button type="button" class="pdm-btn" style="background:#fff0ef; color:#ae3e39;" data-action="delete-hist" data-id="${r.id}">🗑️</button>
+                </div>
+              </td>`}
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="${readOnly ? 7 : 8}" style="text-align:center; padding:2rem; color:#64748b;">No hay cajas archivadas en el Histórico PDM.</td></tr>`;
+
+        return;
+      }
+
+      cardsEl.style.display = 'grid';
+      filterSelect.style.display = 'inline-block';
+      footerNote.innerHTML = 'Antigüedad: <span class="pdm-age-pill green">0–3 días</span> <span class="pdm-age-pill yellow">4–6 días</span> <span class="pdm-age-pill red">7+ días</span> · Clic en los días para consultar el ingreso.';
+
+      const f = filterSelect.value;
+      const statuses = ['Todos', 'Importación', 'Vacía', 'Asignada', 'Exportación'];
+      cardsEl.innerHTML = statuses.map(s => `
+        <button type="button" class="pdm-stat ${s === f ? 'active' : ''}" data-filter="${s}">
+          ${s === 'Todos' ? 'Total de cajas' : s === 'Vacía' ? 'Cajas vacías' : s}
+          <strong>${pdmBoxesList.filter(r => s === 'Todos' || r.status === s).length}</strong>
+        </button>
+      `).join('');
+
+      const columns = [
+        ['id', 'CAJA'],
+        ['comment', 'COMENTARIOS'],
+        ['status', 'ESTATUS'],
+        ['spot', 'SPOT'],
+        ['arrival', 'ANTIGÜEDAD EN DÍAS'],
+        ...(readOnly ? [] : [['', 'ACCIONES']])
+      ];
+
+      document.getElementById('pdm-heads').innerHTML = columns.map(([k, t]) =>
+        `<th data-sort="${k}">${t} ${k ? (pdmSort === k ? (k === 'arrival' ? (pdmDir === 1 ? '↓' : '↑') : (pdmDir === 1 ? '↑' : '↓')) : '↕') : ''}</th>`
+      ).join('');
+
+      const list = pdmBoxesList.filter(r =>
+        (f === 'Todos' || r.status === f) &&
+        [r.id, r.spot, r.comment, r.expo].join(' ').toLowerCase().includes(q)
+      );
+
+      list.sort((a, b) => pdmDir * (
+        pdmSort === 'arrival'
+          ? a.arrival - b.arrival
+          : String(a[pdmSort] || '').localeCompare(String(b[pdmSort] || ''), 'es', { numeric: true })
+      ));
+
+      document.getElementById('pdm-body').innerHTML = list.map(r => {
+        const d = getPdmAgeDays(r);
+        const pillCls = r.status === 'Vacía' ? 'vac' : r.status === 'Importación' ? 'imp' : r.status === 'Asignada' ? 'assigned' : 'exp';
+        const ageCls = d <= 3 ? 'green' : d <= 6 ? 'yellow' : 'red';
+
+        let actionBtns = '';
+        if (!readOnly) {
+          const primaryFlowBtn =
+            r.status === 'Importación' ? `<button type="button" class="pdm-btn primary" data-action="unload" data-docid="${r.docId}">↓ Descargar</button>` :
+            r.status === 'Vacía' ? `<button type="button" class="pdm-btn assignbtn" data-action="assign" data-docid="${r.docId}">＋ Asignar</button>` :
+            r.status === 'Asignada' ? `<button type="button" class="pdm-btn primary" data-action="loaded" data-docid="${r.docId}">Confirmar carga</button>` : '';
+
+          const releaseBtn = r.status === 'Asignada'
+            ? `<button type="button" class="pdm-btn" data-action="unassign" data-docid="${r.docId}">Liberar</button>`
+            : '';
+
+          actionBtns = `
+            <td>
+              <div class="pdm-actions">
+                ${primaryFlowBtn}
+                <button type="button" class="pdm-btn" data-action="edit" data-docid="${r.docId}">✎ Editar</button>
+                <button type="button" class="pdm-btn retirebtn" data-action="out" data-docid="${r.docId}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17l5-5-5-5m5 5H3m10-9h7v18h-7"/></svg> Retirar
+                </button>
+                ${releaseBtn}
+              </div>
+            </td>
+          `;
+        }
+
+        return `
+          <tr>
+            <td style="color:#234E75; font-size:15px; font-weight:800;">${esc(r.id)}</td>
+            <td>${esc(r.comment) || '—'}${r.expo ? `<span class="pdm-expo-note">Expo: ${esc(r.expo)}</span>` : ''}</td>
+            <td><span class="pdm-pill ${pillCls}">${esc(r.status)}</span></td>
+            <td>${esc(r.spot) || '—'}</td>
+            <td><button type="button" class="pdm-age-pill ${ageCls}" data-action="detail" data-docid="${r.docId}">◷ ${d} ${d === 1 ? 'día' : 'días'} ▾</button></td>
+            ${actionBtns}
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="${readOnly ? 5 : 6}" style="text-align:center; padding:2rem; color:#64748b;">No hay cajas que coincidan.</td></tr>`;
+    }
+
+    document.getElementById('pdm-export-btn').onclick = function() {
+      const todayDate = new Date().toISOString().split('T')[0];
+      if (pdmSubTab === 'historico') {
+        const headers = ['Caja', 'Comentarios', 'Referencia Expo', 'Último Estatus', 'SPOT', 'Ingreso Original', 'Fecha Retiro', 'Retirado Por'];
+        const rows = pdmHistoryList.map(r => [
+          r.number, r.comment || r.comments || '', r.expo || '', normalizePdmStatus(r.status), r.spot || '', r.registeredDatetime || '', r.archivedDatetime || '', r.archivedBy || 'Sistema'
+        ]);
+        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Historico PDM');
+        XLSX.writeFile(wb, `historico-pdm-${todayDate}.xlsx`);
+      } else {
+        const headers = ['Caja', 'Comentarios', 'Referencia Expo', 'Estatus', 'SPOT', 'Antigüedad (Días)', 'Fecha Ingreso', 'Registrado Por'];
+        const rows = pdmBoxesList.map(r => [
+          r.id, r.comment || '', r.expo || '', r.status, r.spot || '', getPdmAgeDays(r), new Date(r.arrival).toLocaleString('es-MX'), r.recordedBy || 'Sistema'
+        ]);
+        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Inventario PDM');
+        XLSX.writeFile(wb, `cajas-pdm-${todayDate}.xlsx`);
+      }
+    };
+
+    // ============================================================
+    // LÓGICA DEL MÓDULO ESCRITORIO (PROCESADOR TIPO WORD)
+    // ============================================================
+    function loadEscritorioDocIntoEditor(docObj) {
+      const titleInput = document.getElementById('word-doc-title');
+      const sheet = document.getElementById('word-sheet');
+      const metaInfo = document.getElementById('word-meta-info');
+
+      if (!docObj) {
+        titleInput.value = '';
+        sheet.innerHTML = '';
+        metaInfo.textContent = 'Crea un nuevo documento para comenzar';
+        updateWordCharCount();
+        return;
+      }
+
+      titleInput.value = docObj.title || 'Sin título';
+      sheet.innerHTML = docObj.contentHtml || '';
+      sheet.contentEditable = isReadOnlyUser() ? 'false' : 'true';
+      titleInput.disabled = isReadOnlyUser();
+      metaInfo.textContent = `Última edición: ${docObj.updatedAt || '—'} por ${docObj.updatedBy || 'Sistema'}`;
+      updateWordCharCount();
+    }
+
+    function updateWordCharCount() {
+      const text = (document.getElementById('word-sheet').innerText || '').trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('word-char-count').textContent = `${words} ${words === 1 ? 'palabra' : 'palabras'} · ${text.length} caracteres`;
+    }
+
+    function renderEscritorioList() {
+      const listEl = document.getElementById('escritorio-docs-list');
+      const q = (document.getElementById('doc-search-input').value || '').toLowerCase();
+      const filtered = escritorioDocs.filter(d =>
+        (d.title || '').toLowerCase().includes(q) ||
+        (d.plainText || '').toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="font-size:0.8rem; color:#64748b; text-align:center; padding:1rem;">No hay documentos aún. Pulsa "+ Nuevo" para crear una nota.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(d => `
+        <div class="doc-list-item ${d.id === activeEscritorioId ? 'active' : ''}" data-doc-id="${d.id}">
+          <div class="doc-list-title">📄 ${esc(d.title || 'Documento sin título')}</div>
+          <div class="doc-list-meta">
+            <span>${esc(d.updatedAt || 'Reciente')}</span>
+            <span>${esc(d.updatedBy || '')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.doc-list-item').forEach(el => {
+        el.onclick = function() {
+          activeEscritorioId = this.getAttribute('data-doc-id');
+          const found = escritorioDocs.find(x => x.id === activeEscritorioId);
+          renderEscritorioList();
+          loadEscritorioDocIntoEditor(found);
+        };
+      });
+    }
+
+    async function createNewEscritorioDoc() {
+      if (isReadOnlyUser()) return;
+      const nowTs = Date.now();
+      const newId = `DOC_${nowTs}`;
+      const nowStr = new Date().toLocaleString('es-MX');
+      const newDoc = {
+        title: `Nota ${new Date().toLocaleDateString('es-MX')}`,
+        contentHtml: '',
+        plainText: '',
+        updatedAt: nowStr,
+        updatedTimestamp: nowTs,
+        updatedBy: currentUser || 'Sistema'
+      };
+      activeEscritorioId = newId;
+      await setDoc(doc(db, "escritorio_docs", newId), newDoc);
+      loadEscritorioDocIntoEditor({ id: newId, ...newDoc });
+      document.getElementById('word-sheet').focus();
+      showToast('Nuevo documento creado en Escritorio');
+    }
+
+    async function saveCurrentEscritorioDoc(silent = false) {
+      if (isReadOnlyUser()) return;
+      const sheet = document.getElementById('word-sheet');
+      const titleInput = document.getElementById('word-doc-title');
+      const statusEl = document.getElementById('word-save-status');
+
+      if (!activeEscritorioId) {
+        activeEscritorioId = `DOC_${Date.now()}`;
+      }
+
+      const nowTs = Date.now();
+      const nowStr = new Date().toLocaleString('es-MX');
+      const titleVal = titleInput.value.trim() || 'Documento sin título';
+      const htmlVal = sheet.innerHTML;
+      const plainVal = (sheet.innerText || '').trim();
+
+      statusEl.textContent = '⏳ Guardando...';
+      statusEl.style.color = '#d97706';
+
+      await setDoc(doc(db, "escritorio_docs", activeEscritorioId), {
+        title: titleVal,
+        contentHtml: htmlVal,
+        plainText: plainVal,
+        updatedAt: nowStr,
+        updatedTimestamp: nowTs,
+        updatedBy: currentUser || 'Sistema'
+      }, { merge: true });
+
+      statusEl.textContent = '✓ Guardado';
+      statusEl.style.color = '#0e9f94';
+      document.getElementById('word-meta-info').textContent = `Última edición: ${nowStr} por ${currentUser || 'Sistema'}`;
+      if (!silent) showToast('Documento guardado en Escritorio');
+    }
+
+    function scheduleEscritorioAutoSave() {
+      if (isReadOnlyUser()) return;
+      updateWordCharCount();
+      const statusEl = document.getElementById('word-save-status');
+      statusEl.textContent = '✏️ Editando...';
+      statusEl.style.color = '#64748b';
+      clearTimeout(escritorioAutoSaveTimer);
+      escritorioAutoSaveTimer = setTimeout(() => {
+        saveCurrentEscritorioDoc(true);
+      }, 1200);
+    }
+
+    document.getElementById('new-doc-btn').onclick = createNewEscritorioDoc;
+    document.getElementById('word-save-btn').onclick = () => saveCurrentEscritorioDoc(false);
+    document.getElementById('doc-search-input').oninput = renderEscritorioList;
+    document.getElementById('word-sheet').oninput = scheduleEscritorioAutoSave;
+    document.getElementById('word-doc-title').oninput = scheduleEscritorioAutoSave;
+
+    document.getElementById('word-delete-btn').onclick = async function() {
+      if (isReadOnlyUser() || !activeEscritorioId) return;
+      const currentDoc = escritorioDocs.find(d => d.id === activeEscritorioId);
+      const docTitle = currentDoc ? currentDoc.title : 'este documento';
+      if (confirm(`¿Deseas eliminar "${docTitle}" del Escritorio?`)) {
+        const deletedId = activeEscritorioId;
+        activeEscritorioId = null;
+        await deleteDoc(doc(db, "escritorio_docs", deletedId));
+        showToast('Documento eliminado');
+      }
+    };
+
+    document.getElementById('word-print-btn').onclick = function() {
+      document.body.classList.add('printing-escritorio');
+      window.print();
+      document.body.classList.remove('printing-escritorio');
+    };
+
+    document.querySelectorAll('#word-toolbar [data-cmd]').forEach(btn => {
+      btn.onclick = function() {
+        const cmd = this.getAttribute('data-cmd');
+        document.getElementById('word-sheet').focus();
+        document.execCommand(cmd, false, null);
+        scheduleEscritorioAutoSave();
+      };
+    });
+
+    document.getElementById('word-heading-select').onchange = function() {
+      document.getElementById('word-sheet').focus();
+      document.execCommand('formatBlock', false, this.value);
+      scheduleEscritorioAutoSave();
+    };
+
+    document.getElementById('word-fontsize-select').onchange = function() {
+      document.getElementById('word-sheet').focus();
+      document.execCommand('fontSize', false, this.value);
+      scheduleEscritorioAutoSave();
+    };
+
+    document.getElementById('word-highlight-btn').onclick = function() {
+      document.getElementById('word-sheet').focus();
+      document.execCommand('hiliteColor', false, '#fef08a');
+      scheduleEscritorioAutoSave();
+    };
+
+    document.getElementById('word-insert-date-btn').onclick = function() {
+      document.getElementById('word-sheet').focus();
+      const stamp = `<strong>[${new Date().toLocaleString('es-MX')} - ${currentUser || 'Usuario'}]</strong>&nbsp;`;
+      document.execCommand('insertHTML', false, stamp);
+      scheduleEscritorioAutoSave();
+    };
+
+    // ============================================================
+    // SINCRONIZACIÓN GLOBAL DE ESTATUS (MSM / NLDC / MOVIMIENTOS)
+    // ============================================================
     async function updateGlobalStatusInFirebase(num, mod, newSt, commentsVal, locationVal, forceStorageOverride = false) {
       if (isReadOnlyUser()) return;
       const batch = writeBatch(db);
@@ -1346,10 +2292,14 @@
 
       await setDoc(doc(db, "pdm_boxes", newPdmDocId), {
         number: mov.number,
+        comment: mov.comments || 'Copiado desde Movimientos Diarios',
         comments: mov.comments || 'Copiado desde Movimientos Diarios',
         datetime: nowStr,
+        arrival: nowTs,
         timestamp: nowTs,
-        status: 'vacia',
+        status: 'Vacía',
+        spot: '',
+        expo: '',
         recordedBy: currentUser || 'Sistema'
       });
 
@@ -1382,6 +2332,9 @@
       });
     }
 
+    // ============================================================
+    // RENDER PRINCIPAL DE VISTAS
+    // ============================================================
     function render() {
       document.querySelectorAll('#navigation button').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-view') === view);
@@ -1393,12 +2346,21 @@
         view === 'recorrido' ? 'Recorrido Diario (Móvil)' :
         view === 'movimientos' ? 'Movimientos Diarios' : 
         view === 'mantenimiento' ? 'Módulo de Mantenimiento' : 
-        view === 'PDM' ? 'Módulo Cajas PDM' :
+        view === 'PDM' ? '▣ Cajas PDM' :
+        view === 'escritorio' ? '📝 Escritorio · Notas y Documentos' :
         view === 'placas' ? 'Reporte de Placas General' : 'Módulo ' + view;
+
+      const openFormBtn = document.getElementById('open-form');
+      if (openFormBtn) {
+        openFormBtn.style.display = (view === 'PDM' || view === 'escritorio') ? 'none' : '';
+      }
 
       document.getElementById('dashboard-view').style.display = view === 'dashboard' ? 'block' : 'none';
       document.getElementById('rampas-view').style.display = view === 'rampas' ? 'block' : 'none';
-      document.getElementById('table-view').style.display = (view !== 'dashboard' && view !== 'rampas') ? 'block' : 'none';
+      document.getElementById('pdm-view').style.display = view === 'PDM' ? 'block' : 'none';
+      document.getElementById('escritorio-view').style.display = view === 'escritorio' ? 'block' : 'none';
+      document.getElementById('table-view').style.display =
+        (view !== 'dashboard' && view !== 'rampas' && view !== 'PDM' && view !== 'escritorio') ? 'block' : 'none';
 
       if (view === 'dashboard') {
         renderInactivityAlert();
@@ -1409,6 +2371,17 @@
         renderModule('NLDC');
       } else if (view === 'rampas') {
         renderRampas();
+      } else if (view === 'PDM') {
+        renderPdmView();
+      } else if (view === 'escritorio') {
+        renderEscritorioList();
+        const currentDoc = escritorioDocs.find(d => d.id === activeEscritorioId) || escritorioDocs[0];
+        if (currentDoc) {
+          activeEscritorioId = currentDoc.id;
+          loadEscritorioDocIntoEditor(currentDoc);
+        } else {
+          loadEscritorioDocIntoEditor(null);
+        }
       } else {
         renderTable();
       }
@@ -1430,7 +2403,7 @@
       }
 
       card.style.display = 'flex';
-      const boxPills = inactiveBoxes.map(b => `<span style="background:white; border:1px solid #fed7aa; border-radius:6px; padding:0.15rem 0.5rem; font-size:0.78rem; font-weight:800; color:#c2410c;">📦 ${b.number} (${formatElapsedTime(b.lastUpdatedTimestamp)})</span>`).join(' ');
+      const boxPills = inactiveBoxes.map(b => `<span style="background:white; border:1px solid #fed7aa; border-radius:6px; padding:0.15rem 0.5rem; font-size:0.78rem; font-weight:800; color:#c2410c;">📦 ${b.number} (${getElapsedDaysCount(b.lastUpdatedTimestamp)} días)</span>`).join(' ');
 
       card.innerHTML = `
         <div style="display:flex; align-items:center; gap:1rem;">
@@ -1580,26 +2553,30 @@
 
     function renderPdmSummary() {
       const totalPdm = pdmBoxesList.length;
-      const vaciasPdm = pdmBoxesList.filter(b => (b.status || 'vacia').toLowerCase() === 'vacia').length;
-      const cargadasPdm = pdmBoxesList.filter(b => (b.status || '').toLowerCase() === 'cargada').length;
-      const historicoPdm = pdmHistoryList.length;
+      const impPdm = pdmBoxesList.filter(b => b.status === 'Importación').length;
+      const vaciasPdm = pdmBoxesList.filter(b => b.status === 'Vacía').length;
+      const asigPdm = pdmBoxesList.filter(b => b.status === 'Asignada').length;
+      const expPdm = pdmBoxesList.filter(b => b.status === 'Exportación').length;
+      const histPdm = pdmHistoryList.length;
 
       const card = document.getElementById('pdm-summary-card');
       card.innerHTML = `
         <div style="display:flex; align-items:center; gap:1rem;">
-          <div style="background:#f3e8ff; border-radius:12px; padding:0.75rem; font-size:1.5rem;">📦</div>
+          <div style="background:#e2efff; border-radius:12px; padding:0.75rem; font-size:1.5rem; color:#005eb8;">▣</div>
           <div>
-            <div style="font-size:0.8rem; font-weight:800; color:#6b21a8; text-transform:uppercase;">Módulo Cajas PDM</div>
+            <div style="font-size:0.8rem; font-weight:800; color:#005eb8; text-transform:uppercase;">Módulo Cajas PDM</div>
             <div style="font-size:1.1rem; font-weight:800; color:#172b40; margin-top:0.1rem;">
-              ${totalPdm} ${totalPdm === 1 ? 'caja activa' : 'cajas activas'} en PDM
+              ${totalPdm} ${totalPdm === 1 ? 'caja activa' : 'cajas activas'} en inventario PDM
             </div>
           </div>
         </div>
 
-        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-          <div class="maint-stat-pill" style="background:#f0fdf4; border-color:#bbf7d0; color:#166534;">🟢 Vacías: <strong>${vaciasPdm}</strong></div>
-          <div class="maint-stat-pill" style="background:#fffbeb; border-color:#fde68a; color:#b45309;">🟡 Cargadas: <strong>${cargadasPdm}</strong></div>
-          <div class="maint-stat-pill" style="background:#f3e8ff; border-color:#d8b4fe; color:#6b21a8;">📜 Histórico: <strong>${historicoPdm}</strong></div>
+        <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+          <div class="maint-stat-pill" style="background:#e2efff; border-color:#bfdbfe; color:#005eb8;">Importación: <strong>${impPdm}</strong></div>
+          <div class="maint-stat-pill" style="background:#e0f2fe; border-color:#bae6fd; color:#075985;">Vacías: <strong>${vaciasPdm}</strong></div>
+          <div class="maint-stat-pill" style="background:#eee5fa; border-color:#ddd0f5; color:#7543a5;">Asignadas: <strong>${asigPdm}</strong></div>
+          <div class="maint-stat-pill" style="background:#ecfeff; border-color:#a5f3fc; color:#087eae;">Exportación: <strong>${expPdm}</strong></div>
+          <div class="maint-stat-pill" style="background:#f3e8ff; border-color:#d8b4fe; color:#6b21a8;">📜 Histórico: <strong>${histPdm}</strong></div>
         </div>
       `;
     }
@@ -1740,22 +2717,22 @@
       `;
     }
 
-    // EVENTOS DE SUBPESTAÑAS PDM
-    document.querySelectorAll('.subtab-btn').forEach(btn => {
-      btn.onclick = function() {
-        pdmSubTab = this.getAttribute('data-pdm-tab');
-        sortColumn = null;
+    // Eventos de las tarjetas y filtro de estatus de MSM / NLDC
+    document.getElementById('module-cards-container').onclick = function(e) {
+      const cardBtn = e.target.closest('[data-filter]');
+      if (cardBtn) {
+        document.getElementById('module-status-filter').value = cardBtn.dataset.filter;
         renderTable();
-      };
-    });
+      }
+    };
+
+    document.getElementById('module-status-filter').onchange = renderTable;
 
     function renderTable() {
       const readOnly = isReadOnlyUser();
       const isRecorrido = view === 'recorrido';
       const isMov = view === 'movimientos';
       const isMaint = view === 'mantenimiento';
-      const isPdm = view === 'PDM';
-      const isPdmHistory = isPdm && pdmSubTab === 'historico';
       const isPlacas = view === 'placas';
       const isModuleView = view === 'MSM' || view === 'NLDC';
 
@@ -1764,36 +2741,14 @@
       const search = document.getElementById('search').value.toLowerCase();
       const counterBadge = document.getElementById('movimientos-counter');
       const moduleCounterBadge = document.getElementById('module-counter');
-      const pdmSubtabsWrap = document.getElementById('pdm-subtabs-wrap');
-      const pdmStatusCounters = document.getElementById('pdm-status-counters');
+      const moduleCardsContainer = document.getElementById('module-cards-container');
+      const moduleStatusFilter = document.getElementById('module-status-filter');
+      const moduleFooterNote = document.getElementById('module-footer-note');
       const clearBtn = document.getElementById('clear-button');
       const whatsappBtn = document.getElementById('whatsapp-button');
       const resetRecorridoBtn = document.getElementById('reset-recorrido-button');
       const scanQrBtn = document.getElementById('scan-qr-button');
       const printQrBtn = document.getElementById('print-qr-button');
-
-      // CONTROL DE SUBPESTAÑAS Y CONTADORES PDM
-      if (isPdm) {
-        pdmSubtabsWrap.style.display = 'block';
-        document.getElementById('pdm-tab-activas-count').textContent = pdmBoxesList.length;
-        document.getElementById('pdm-tab-historico-count').textContent = pdmHistoryList.length;
-        document.querySelectorAll('.subtab-btn').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-pdm-tab') === pdmSubTab);
-        });
-
-        if (!isPdmHistory) {
-          const pdmVacias = pdmBoxesList.filter(b => (b.status || 'vacia').toLowerCase() === 'vacia').length;
-          const pdmCargadas = pdmBoxesList.filter(b => (b.status || '').toLowerCase() === 'cargada').length;
-          pdmStatusCounters.style.display = 'inline-flex';
-          document.getElementById('pdm-vacias-count-num').textContent = pdmVacias;
-          document.getElementById('pdm-cargadas-count-num').textContent = pdmCargadas;
-        } else {
-          pdmStatusCounters.style.display = 'none';
-        }
-      } else {
-        pdmSubtabsWrap.style.display = 'none';
-        pdmStatusCounters.style.display = 'none';
-      }
 
       const getArrow = (colKey) => sortColumn === colKey ? (sortAsc ? ' ▲' : ' ▼') : ' ⇅';
 
@@ -1801,25 +2756,6 @@
       if (isRecorrido) {
         columns = [
           { key: 'caja', label: 'Caja / Placas / Módulo / Comentarios' }
-        ];
-      } else if (isPdmHistory) {
-        columns = [
-          { key: 'number', label: 'Número de Caja' },
-          { key: 'comments', label: 'Comentarios' },
-          { key: 'status', label: 'Último Estatus' },
-          { key: 'registeredDatetime', label: 'Fecha Registro Original' },
-          { key: 'archivedDatetime', label: 'Fecha Enviado al Histórico' },
-          { key: 'archivedBy', label: 'Enviado Por' },
-          ...(readOnly ? [] : [{ key: null, label: 'Acciones' }])
-        ];
-      } else if (isPdm) {
-        columns = [
-          { key: 'number', label: 'Número de Caja' },
-          { key: 'comments', label: 'Comentarios' },
-          { key: 'status', label: 'Estatus' },
-          { key: 'datetime', label: 'Fecha y Hora de Registro' },
-          { key: 'timestamp', label: readOnly ? 'Antigüedad en Días' : 'Antigüedad en Días (Clic p/ editar)' },
-          ...(readOnly ? [] : [{ key: null, label: 'Acciones' }])
         ];
       } else if (isMov) {
         columns = [
@@ -1855,13 +2791,13 @@
         ];
       } else {
         columns = [
-          { key: 'number', label: 'Caja' },
-          { key: 'status', label: 'Estatus' },
-          { key: 'location', label: 'Ubicación' },
-          { key: 'comments', label: 'Comentarios' },
-          { key: 'placasInfo', label: 'Placas' },
-          { key: 'lastUpdatedTimestamp', label: readOnly ? 'Antigüedad en Días' : 'Antigüedad en Días (Clic p/ editar)' },
-          ...(readOnly ? [] : [{ key: null, label: 'Acciones' }])
+          { key: 'number', label: 'CAJA' },
+          { key: 'status', label: 'ESTATUS' },
+          { key: 'location', label: 'UBICACIÓN' },
+          { key: 'comments', label: 'COMENTARIOS' },
+          { key: 'placasInfo', label: 'PLACAS' },
+          { key: 'lastUpdatedTimestamp', label: readOnly ? 'ANTIGÜEDAD EN DÍAS' : 'ANTIGÜEDAD EN DÍAS' },
+          ...(readOnly ? [] : [{ key: null, label: 'ACCIONES' }])
         ];
       }
 
@@ -1882,25 +2818,52 @@
       scanQrBtn.style.display = (isRecorrido && !readOnly) ? 'inline-flex' : 'none';
       printQrBtn.style.display = (isRecorrido || isPlacas) ? 'inline-flex' : 'none';
 
-      moduleCounterBadge.classList.toggle('historico', isPdmHistory);
+      // Tarjetas superiores estilo PDM para MSM y NLDC
+      if (isModuleView) {
+        const modAllBoxes = boxes.filter(b => b.module === view);
+        const activeStatusFilter = moduleStatusFilter.value || 'Todos';
+        const modCardsDef = [
+          { key: 'Todos', label: `Total de cajas ${view}` },
+          { key: 'vacia', label: 'Cajas vacías' },
+          { key: 'cargada', label: 'Cargadas' },
+          { key: 'mantenimiento', label: 'Mantenimiento' },
+          { key: 'storage', label: 'Storage' }
+        ];
 
-      if (isMov) {
-        counterBadge.style.display = 'inline-flex';
+        moduleCardsContainer.style.display = 'grid';
+        moduleStatusFilter.style.display = 'inline-block';
+        moduleFooterNote.style.display = 'block';
         moduleCounterBadge.style.display = 'none';
-        document.getElementById('movimientos-count-num').textContent = movements.length;
-      } else if (isModuleView || isPdm) {
         counterBadge.style.display = 'none';
-        moduleCounterBadge.style.display = 'inline-flex';
-        document.getElementById('module-counter-label').textContent = isPdmHistory
-          ? 'Total en Histórico PDM'
-          : isPdm ? 'Total Activas PDM' : `Total Registros Módulo ${view}`;
-      } else if (isPlacas || isRecorrido) {
-        counterBadge.style.display = 'none';
-        moduleCounterBadge.style.display = 'inline-flex';
-        document.getElementById('module-counter-label').textContent = isRecorrido ? 'Cajas en Recorrido' : 'Total Registros Placas';
+
+        moduleCardsContainer.innerHTML = modCardsDef.map(c => {
+          const count = c.key === 'Todos'
+            ? modAllBoxes.length
+            : modAllBoxes.filter(b => (b.status || '').toLowerCase() === c.key).length;
+          return `
+            <button type="button" class="pdm-stat ${c.key === activeStatusFilter ? 'active' : ''}" data-filter="${c.key}">
+              ${c.label}
+              <strong>${count}</strong>
+            </button>
+          `;
+        }).join('');
       } else {
-        counterBadge.style.display = 'none';
-        moduleCounterBadge.style.display = 'none';
+        moduleCardsContainer.style.display = 'none';
+        moduleStatusFilter.style.display = 'none';
+        moduleFooterNote.style.display = 'none';
+
+        if (isMov) {
+          counterBadge.style.display = 'inline-flex';
+          moduleCounterBadge.style.display = 'none';
+          document.getElementById('movimientos-count-num').textContent = movements.length;
+        } else if (isPlacas || isRecorrido) {
+          counterBadge.style.display = 'none';
+          moduleCounterBadge.style.display = 'inline-flex';
+          document.getElementById('module-counter-label').textContent = isRecorrido ? 'Cajas en Recorrido' : 'Total Registros Placas';
+        } else {
+          counterBadge.style.display = 'none';
+          moduleCounterBadge.style.display = 'none';
+        }
       }
 
       tbody.innerHTML = '';
@@ -1908,10 +2871,6 @@
       let dataset = [];
       if (isRecorrido) {
         dataset = getMergedRecorridoList();
-      } else if (isPdmHistory) {
-        dataset = pdmHistoryList;
-      } else if (isPdm) {
-        dataset = pdmBoxesList;
       } else if (isMov) {
         dataset = movements;
       } else if (isMaint) {
@@ -1919,10 +2878,13 @@
       } else if (isPlacas) {
         dataset = placasReportData;
       } else {
-        dataset = boxes.filter(b => b.module === view).map(b => ({
-          ...b,
-          placasInfo: placasMap[b.number] || '—'
-        }));
+        const selectedModFilter = moduleStatusFilter.value || 'Todos';
+        dataset = boxes
+          .filter(b => b.module === view && (selectedModFilter === 'Todos' || (b.status || '').toLowerCase() === selectedModFilter))
+          .map(b => ({
+            ...b,
+            placasInfo: placasMap[b.number] || '—'
+          }));
       }
 
       let filtered = dataset.filter(x => {
@@ -1947,13 +2909,11 @@
                (x.operator && x.operator.toLowerCase().includes(search)) ||
                (x.requestedBy && x.requestedBy.toLowerCase().includes(search)) ||
                (x.recordedBy && x.recordedBy.toLowerCase().includes(search)) ||
-               (x.archivedBy && x.archivedBy.toLowerCase().includes(search)) ||
-               (x.archivedDatetime && x.archivedDatetime.toLowerCase().includes(search)) ||
                (x.datetime && x.datetime.toLowerCase().includes(search)) ||
                (x.placasInfo && x.placasInfo.toLowerCase().includes(search));
       });
 
-      if (isModuleView || isPdm || isPlacas || isRecorrido) {
+      if (isPlacas || isRecorrido) {
         document.getElementById('module-count-num').textContent = filtered.length;
       }
 
@@ -2015,63 +2975,6 @@
           tbody.appendChild(tr);
         });
 
-      } else if (isPdmHistory) {
-        if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${readOnly ? 6 : 7}" style="text-align:center; padding:2rem; color:#64748b; font-weight:600;">No hay cajas archivadas en el Histórico PDM.</td></tr>`;
-        } else {
-          filtered.forEach(item => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td><strong style="font-size:1.05rem; color:#6b21a8;">📜 ${item.number}</strong></td>
-              <td>${item.comments || '—'}</td>
-              <td><span class="pill pill-${item.status || 'vacia'}">${item.status || 'vacia'}</span></td>
-              <td><span style="font-size:0.8rem; font-weight:600; color:#64748b;">${item.registeredDatetime || '—'}</span></td>
-              <td><span style="font-size:0.82rem; font-weight:800; color:#6b21a8; background:#f3e8ff; padding:0.25rem 0.55rem; border-radius:8px;">📅 ${item.archivedDatetime || '—'}</span></td>
-              <td><span class="user-tag-subtle">👤 ${item.archivedBy || 'Sistema'}</span></td>
-              ${readOnly ? '' : `
-              <td>
-                <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-                  <button type="button" class="action-btn restore-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">↩️ Restaurar</button>
-                  <button type="button" class="danger delete-pdm-hist-btn" data-id="${item.id}" data-num="${item.number}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">🗑️ Eliminar</button>
-                </div>
-              </td>`}
-            `;
-            tbody.appendChild(tr);
-          });
-        }
-
-      } else if (isPdm) {
-        filtered.forEach(item => {
-          const tr = document.createElement('tr');
-          const elapsedTimeStr = formatElapsedTime(item.timestamp);
-          const userTag = item.recordedBy ? `<span class="user-tag-subtle" title="Registrado por">👤 ${item.recordedBy}</span>` : '';
-          const currentPdmSt = (item.status || 'vacia').toLowerCase();
-
-          tr.innerHTML = `
-            <td><strong style="font-size:1.05rem; color:#005ac7;">📦 ${item.number}</strong></td>
-            <td>${item.comments || '—'}</td>
-            <td><span class="pill pill-${currentPdmSt}">${currentPdmSt}</span></td>
-            <td><span style="font-size:0.8rem; font-weight:700; color:#475569;">${item.datetime || '—'}</span></td>
-            <td><span class="timer-badge ${readOnly ? '' : 'open-timer-btn'}" data-id="${item.id}" data-type="pdm" data-num="${item.number}" data-ts="${item.timestamp || ''}">${elapsedTimeStr}</span></td>
-            ${readOnly ? '' : `
-            <td>
-              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-                <select class="field pdm-st-select" data-id="${item.id}" style="padding:0.2rem; width:auto; font-size:0.8rem; margin-top:0;">
-                  <option value="vacia" ${currentPdmSt==='vacia'?'selected':''}>vacia</option>
-                  <option value="cargada" ${currentPdmSt==='cargada'?'selected':''}>cargada</option>
-                  <option value="mantenimiento" ${currentPdmSt==='mantenimiento'?'selected':''}>mantenimiento</option>
-                  <option value="storage" ${currentPdmSt==='storage'?'selected':''}>storage</option>
-                </select>
-                <button type="button" class="action-history-btn archive-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">📜 Al Histórico</button>
-                <button type="button" class="secondary edit-pdm-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">✏️ Editar</button>
-                <button type="button" class="danger delete-pdm-btn" data-id="${item.id}" data-num="${item.number}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">🗑️ Eliminar</button>
-                ${userTag}
-              </div>
-            </td>`}
-          `;
-          tbody.appendChild(tr);
-        });
-
       } else if (isPlacas) {
         filtered.forEach(item => {
           const tr = document.createElement('tr');
@@ -2110,7 +3013,7 @@
             }
           }
 
-          let html = `<td class="${boxNumberClass}"><b>${item.number}</b></td>`;
+          let html = `<td class="${boxNumberClass}" style="color:${isStorage ? '#6b21a8' : '#234E75'}; font-size:15px;"><b>${item.number}</b></td>`;
 
           if (isMov) {
             html += `<td><b>${item.module}</b></td>`;
@@ -2134,8 +3037,14 @@
                     </td>`;
           } else {
             const isCargada = (item.status || '').toLowerCase() === 'cargada';
-            const isWarning = isCargada && item.lastUpdatedTimestamp && getElapsedDaysCount(item.lastUpdatedTimestamp) > 3;
-            const timerBadgeClass = isWarning ? 'timer-badge timer-badge-warning' : 'timer-badge';
+            const elapsedDays = item.lastUpdatedTimestamp ? getElapsedDaysCount(item.lastUpdatedTimestamp) : 0;
+            const isWarning = isCargada && elapsedDays > 3;
+            const isMidAge = !isWarning && elapsedDays >= 4;
+            const timerBadgeClass = isWarning
+              ? 'timer-badge timer-badge-warning'
+              : isMidAge
+              ? 'timer-badge timer-badge-yellow'
+              : 'timer-badge';
 
             html += `<td><span class="pill pill-${item.status}">${item.status}</span></td>`;
             html += `<td>${item.location || 'Venus'}</td>`;
@@ -2152,9 +3061,9 @@
                       <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         ${isMov ? `<button type="button" class="action-btn finish-btn" data-id="${item.id}">🔚 Fin de tarea</button>` : ''}
                         ${showPdmBtn ? `<button type="button" class="action-pdm-btn create-pdm-btn" data-id="${item.id}">📦 PDM Vacía</button>` : ''}
-                        <button type="button" class="secondary edit-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">✏️ Editar</button>
+                        <button type="button" class="pdm-btn edit-btn" data-id="${item.id}">✎ Editar</button>
                         ${isMov ? `<button type="button" class="danger delete-btn" data-id="${item.id}" style="padding:0.25rem 0.6rem; font-size:0.8rem;">🗑️ Eliminar</button>` : ''}
-                        <select class="field st-select" data-id="${item.id}" style="padding:0.2rem; width:auto; font-size:0.8rem; margin-top:0;">
+                        <select class="field st-select" data-id="${item.id}" style="padding:0.28rem 0.5rem; width:auto; font-size:0.8rem; margin-top:0;">
                           <option value="vacia" ${item.status==='vacia'?'selected':''}>vacia</option>
                           <option value="cargada" ${item.status==='cargada'?'selected':''}>cargada</option>
                           <option value="mantenimiento" ${item.status==='mantenimiento'?'selected':''}>mantenimiento</option>
@@ -2167,6 +3076,11 @@
           tr.innerHTML = html;
           tbody.appendChild(tr);
         });
+
+        if (filtered.length === 0) {
+          const colSpan = columns.length;
+          tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; padding:2rem; color:#64748b;">No hay cajas que coincidan con el filtro actual.</td></tr>`;
+        }
       }
 
       if (!readOnly) {
@@ -2251,79 +3165,6 @@
           };
         });
 
-        if (isPdmHistory) {
-          document.querySelectorAll('.restore-pdm-btn').forEach(btn => {
-            btn.onclick = async function(e) {
-              const histId = e.target.getAttribute('data-id');
-              await restorePdmBoxFromHistory(histId);
-            };
-          });
-
-          document.querySelectorAll('.delete-pdm-hist-btn').forEach(b => {
-            b.onclick = async function() {
-              const docId = this.getAttribute('data-id');
-              const num = this.getAttribute('data-num');
-              if (confirm(`¿Deseas eliminar permanentemente del Histórico PDM la caja ${num}?`)) {
-                await deleteDoc(doc(db, "pdm_history", docId));
-                showToast(`Registro histórico de caja ${num} eliminado`);
-              }
-            };
-          });
-        } else if (isPdm) {
-          document.querySelectorAll('.pdm-st-select').forEach(s => {
-            s.onchange = async function(e) {
-              const docId = e.target.getAttribute('data-id');
-              const newSt = e.target.value;
-              await setDoc(doc(db, "pdm_boxes", docId), {
-                status: newSt,
-                timestamp: Date.now(),
-                recordedBy: currentUser || 'Sistema'
-              }, { merge: true });
-              showToast(`Estatus PDM actualizado a ${newSt}`);
-            };
-          });
-
-          document.querySelectorAll('.archive-pdm-btn').forEach(btn => {
-            btn.onclick = async function(e) {
-              const pdmId = e.target.getAttribute('data-id');
-              await movePdmBoxToHistory(pdmId);
-            };
-          });
-
-          document.querySelectorAll('.edit-pdm-btn').forEach(btn => {
-            btn.onclick = function(e) {
-              const pdmId = e.target.getAttribute('data-id');
-              const item = pdmBoxesList.find(x => x.id === pdmId);
-              if (item) {
-                editingPdmDocId = pdmId;
-                editingDocId = null;
-                document.getElementById('modal-heading').textContent = 'Editar Caja PDM';
-                document.getElementById('box-number').value = item.number;
-                document.getElementById('box-number').disabled = true;
-                document.getElementById('module').value = 'PDM';
-                document.getElementById('module').disabled = true;
-                document.getElementById('location-field-group').style.display = 'none';
-                document.getElementById('comments').value = item.comments || '';
-                document.getElementById('status').value = item.status || 'vacia';
-                document.getElementById('movement-only').style.display = 'none';
-                document.getElementById('delete-box-section').style.display = 'none';
-                document.getElementById('form-modal').style.display = 'flex';
-              }
-            };
-          });
-
-          document.querySelectorAll('.delete-pdm-btn').forEach(b => {
-            b.onclick = async function() {
-              const docId = this.getAttribute('data-id');
-              const num = this.getAttribute('data-num');
-              if (confirm(`¿Deseas eliminar este registro de PDM para la caja ${num}?`)) {
-                await deleteDoc(doc(db, "pdm_boxes", docId));
-                showToast(`Registro PDM de caja ${num} eliminado`);
-              }
-            };
-          });
-        }
-
         document.querySelectorAll('.delete-btn').forEach(btn => {
           btn.onclick = async function(e) {
             const docId = e.target.getAttribute('data-id');
@@ -2390,7 +3231,6 @@
             
             if (item) {
               editingDocId = docId;
-              editingPdmDocId = null;
               document.getElementById('modal-heading').textContent = 'Editar Registro';
               document.getElementById('box-number').value = item.number || '';
               document.getElementById('box-number').disabled = false;
@@ -2481,11 +3321,7 @@
       }
       if (activeTimerBox) {
         const customTs = new Date(val).getTime();
-        if (activeTimerBox.type === 'pdm') {
-          await setDoc(doc(db, "pdm_boxes", activeTimerBox.id), { timestamp: customTs }, { merge: true });
-        } else {
-          await setDoc(doc(db, "boxes", activeTimerBox.id), { lastUpdatedTimestamp: customTs }, { merge: true });
-        }
+        await setDoc(doc(db, "boxes", activeTimerBox.id), { lastUpdatedTimestamp: customTs }, { merge: true });
         document.getElementById('timer-edit-modal').style.display = 'none';
         showToast(`Contador actualizado para caja ${activeTimerBox.number}`);
       }
@@ -2495,11 +3331,7 @@
       if (isReadOnlyUser()) return;
       if (activeTimerBox) {
         const nowTs = Date.now();
-        if (activeTimerBox.type === 'pdm') {
-          await setDoc(doc(db, "pdm_boxes", activeTimerBox.id), { timestamp: nowTs }, { merge: true });
-        } else {
-          await setDoc(doc(db, "boxes", activeTimerBox.id), { lastUpdatedTimestamp: nowTs }, { merge: true });
-        }
+        await setDoc(doc(db, "boxes", activeTimerBox.id), { lastUpdatedTimestamp: nowTs }, { merge: true });
         document.getElementById('timer-edit-modal').style.display = 'none';
         showToast(`Contador de caja ${activeTimerBox.number} reiniciado a 0 días`);
       }
@@ -2676,7 +3508,7 @@
           toggleStorageAlert(existingBox.status);
         }
       } else {
-        if (view !== 'PDM') moduleSelect.disabled = false;
+        moduleSelect.disabled = false;
         hint.style.display = 'none';
       }
     }
@@ -2698,6 +3530,7 @@
       if (btn) {
         view = btn.getAttribute('data-view');
         sortColumn = null;
+        document.getElementById('module-status-filter').value = 'Todos';
         render();
       }
     };
@@ -2705,20 +3538,14 @@
     document.getElementById('open-form').onclick = function() {
       if (isReadOnlyUser()) return;
       editingDocId = null;
-      editingPdmDocId = null;
       document.getElementById('modal-heading').textContent = 'Registrar caja';
       document.getElementById('entry-form').reset();
-      
-      const moduleSelect = document.getElementById('module');
-      if (view === 'PDM') {
-        moduleSelect.value = 'PDM';
-        moduleSelect.disabled = true;
-      } else {
-        moduleSelect.disabled = false;
+      document.getElementById('module').disabled = false;
+      if (view === 'MSM' || view === 'NLDC') {
+        document.getElementById('module').value = view;
       }
-
       document.getElementById('box-number').disabled = false;
-      document.getElementById('location-field-group').style.display = view === 'PDM' ? 'none' : 'block';
+      document.getElementById('location-field-group').style.display = 'block';
       document.getElementById('module-auto-hint').style.display = 'none';
       document.getElementById('storage-alert-box').style.display = 'none';
       document.getElementById('delete-box-section').style.display = 'none';
@@ -2740,21 +3567,6 @@
       e.preventDefault();
       if (isReadOnlyUser()) return;
 
-      if (editingPdmDocId) {
-        const comm = document.getElementById('comments').value.trim();
-        const st = document.getElementById('status').value;
-        await setDoc(doc(db, "pdm_boxes", editingPdmDocId), {
-          comments: comm,
-          status: st,
-          recordedBy: currentUser || 'Sistema'
-        }, { merge: true });
-
-        editingPdmDocId = null;
-        document.getElementById('form-modal').style.display = 'none';
-        showToast('Registro de caja PDM actualizado');
-        return;
-      }
-
       const num = document.getElementById('box-number').value.trim().toUpperCase();
       const mod = document.getElementById('module').value;
       const loc = document.getElementById('location').value;
@@ -2763,56 +3575,42 @@
       const isMovView = view === 'movimientos';
       const nowTs = Date.now();
 
-      if (view === 'PDM') {
-        const pdmDocId = `PDM_${num}_${nowTs}`;
-        await setDoc(doc(db, "pdm_boxes", pdmDocId), {
-          number: num,
-          comments: comm,
-          status: st,
-          datetime: new Date().toLocaleString('es-MX'),
-          timestamp: nowTs,
-          recordedBy: currentUser || 'Sistema'
-        });
-        pdmSubTab = 'activas';
-        showToast(`Caja ${num} agregada al inventario PDM`);
-      } else {
-        const collectionName = isMovView ? 'movements' : 'boxes';
-        const docId = editingDocId || (isMovView ? `MOV_${mod}_${num}_${nowTs}` : `${mod}_${num}`);
-        const existingBox = !isMovView ? boxes.find(b => b.id === docId) : null;
+      const collectionName = isMovView ? 'movements' : 'boxes';
+      const docId = editingDocId || (isMovView ? `MOV_${mod}_${num}_${nowTs}` : `${mod}_${num}`);
+      const existingBox = !isMovView ? boxes.find(b => b.id === docId) : null;
 
-        const payload = { 
-          number: num, 
-          module: mod, 
-          location: loc, 
-          comments: comm, 
-          status: st,
-          recordedBy: currentUser || 'Sistema'
-        };
+      const payload = { 
+        number: num, 
+        module: mod, 
+        location: loc, 
+        comments: comm, 
+        status: st,
+        recordedBy: currentUser || 'Sistema'
+      };
 
-        if (!isMovView) {
-          const statusOrLocChanged = !existingBox || existingBox.status !== st || existingBox.location !== loc;
-          payload.lastUpdatedTimestamp = statusOrLocChanged
-            ? nowTs
-            : (existingBox.lastUpdatedTimestamp || nowTs);
-        }
-
-        if (isMovView) {
-          payload.type = document.getElementById('movement-type').value;
-          payload.operator = document.getElementById('movement-operator').value.trim() || '—';
-          payload.requestedBy = document.getElementById('movement-requested-by').value.trim() || '—';
-          payload.datetime = document.getElementById('movement-datetime').value.trim() || new Date().toLocaleString('es-MX');
-          payload.timestamp = nowTs;
-        }
-
-        if (st === 'mantenimiento') {
-          payload.mantenimientoDate = new Date().toLocaleString('es-MX');
-        }
-
-        await setDoc(doc(db, collectionName, docId), payload, { merge: true });
-        
-        updateGlobalStatusInFirebase(num, mod, st, comm, loc, !isMovView);
-        showToast(`Registro guardado (${num} - Módulo: ${mod})`);
+      if (!isMovView) {
+        const statusOrLocChanged = !existingBox || existingBox.status !== st || existingBox.location !== loc;
+        payload.lastUpdatedTimestamp = statusOrLocChanged
+          ? nowTs
+          : (existingBox.lastUpdatedTimestamp || nowTs);
       }
+
+      if (isMovView) {
+        payload.type = document.getElementById('movement-type').value;
+        payload.operator = document.getElementById('movement-operator').value.trim() || '—';
+        payload.requestedBy = document.getElementById('movement-requested-by').value.trim() || '—';
+        payload.datetime = document.getElementById('movement-datetime').value.trim() || new Date().toLocaleString('es-MX');
+        payload.timestamp = nowTs;
+      }
+
+      if (st === 'mantenimiento') {
+        payload.mantenimientoDate = new Date().toLocaleString('es-MX');
+      }
+
+      await setDoc(doc(db, collectionName, docId), payload, { merge: true });
+      
+      updateGlobalStatusInFirebase(num, mod, st, comm, loc, !isMovView);
+      showToast(`Registro guardado (${num} - Módulo: ${mod})`);
 
       editingDocId = null;
       document.getElementById('form-modal').style.display = 'none';
@@ -2865,26 +3663,6 @@
         XLSX.utils.book_append_sheet(wb, ws, 'Recorrido');
         XLSX.writeFile(wb, `recorrido-diario-${todayDate}.xlsx`);
 
-      } else if (view === 'PDM' && pdmSubTab === 'historico') {
-        const headers = ['Número de Caja', 'Comentarios', 'Último Estatus', 'Fecha Registro Original', 'Fecha Enviado al Histórico', 'Enviado Por'];
-        const rows = pdmHistoryList.map(r => [
-          r.number, r.comments || '', r.status || 'vacia', r.registeredDatetime || '', r.archivedDatetime || '', r.archivedBy || 'Sistema'
-        ]);
-        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Historico PDM');
-        XLSX.writeFile(wb, `historico-pdm-${todayDate}.xlsx`);
-
-      } else if (view === 'PDM') {
-        const headers = ['Número de Caja', 'Comentarios', 'Estatus', 'Fecha de Registro', 'Antigüedad en Días', 'Registrado Por'];
-        const rows = pdmBoxesList.map(r => [
-          r.number, r.comments || '', r.status || 'vacia', r.datetime || '', formatElapsedTime(r.timestamp), r.recordedBy || 'Sistema'
-        ]);
-        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Cajas PDM');
-        XLSX.writeFile(wb, `cajas-pdm-${todayDate}.xlsx`);
-
       } else if (view === 'movimientos') {
         const headers = ['Caja', 'Módulo', 'Tipo', 'Ubicación', 'Operador', 'Comentarios', 'Solicitud de', 'Fecha y Hora', 'Estatus', 'Registrado Por'];
         const rows = movements.map(r => [
@@ -2899,7 +3677,7 @@
         const moduleBoxes = boxes.filter(b => b.module === view);
         const headers = ['Caja', 'Estatus', 'Ubicación', 'Comentarios', 'Placas', 'Antigüedad en Días', 'Registrado Por'];
         const rows = moduleBoxes.map(r => [
-          r.number, r.status ? (r.status.charAt(0).toUpperCase() + r.status.slice(1)) : 'Vacia', r.location || 'Venus', r.comments || '', placasMap[r.number] || '—', formatElapsedTime(r.lastUpdatedTimestamp), r.recordedBy || 'Sistema'
+          r.number, r.status ? (r.status.charAt(0).toUpperCase() + r.status.slice(1)) : 'Vacia', r.location || 'Venus', r.comments || '', placasMap[r.number] || '—', `${getElapsedDaysCount(r.lastUpdatedTimestamp)} días`, r.recordedBy || 'Sistema'
         ]);
         const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
         const wb = XLSX.utils.book_new();
@@ -2918,6 +3696,10 @@
         showToast('Movimientos vaciados');
       }
     };
+
+    setInterval(() => {
+      if (view === 'PDM') renderPdmView();
+    }, 60000);
   </script>
 </body>
 </html>
