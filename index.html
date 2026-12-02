@@ -1712,7 +1712,7 @@
 
     document.getElementById('pdm-assignform').onsubmit = async function(e) {
       e.preventDefault();
-      if (isReadOnlyUser() || !pdmAssigning || !['Vacía', 'Importación'].includes(pdmAssigning.status)) return;
+      if (isReadOnlyUser() || !pdmAssigning || pdmAssigning.status !== 'Vacía') return;
       const ref = document.getElementById('pdm-assignref').value.trim();
       if (!ref) return;
 
@@ -1810,7 +1810,7 @@
 
       if (isReadOnlyUser()) return;
 
-      if (action === 'assign' && ['Vacía', 'Importación'].includes(r.status)) {
+      if (action === 'assign' && r.status === 'Vacía') {
         pdmAssigning = r;
         document.getElementById('pdm-assigntitle').textContent = 'Asignar caja ' + r.id;
         document.getElementById('pdm-assignref').value = '';
@@ -1943,13 +1943,9 @@
         let actionBtns = '';
         if (!readOnly) {
           const primaryFlowBtn =
-            r.status === 'Importación'
-              ? `<button type="button" class="pdm-btn primary" data-action="unload" data-docid="${r.docId}">↓ Descargar</button>
-                 <button type="button" class="pdm-btn assignbtn" data-action="assign" data-docid="${r.docId}">＋ Asignar</button>` :
-            r.status === 'Vacía'
-              ? `<button type="button" class="pdm-btn assignbtn" data-action="assign" data-docid="${r.docId}">＋ Asignar</button>` :
-            r.status === 'Asignada'
-              ? `<button type="button" class="pdm-btn primary" data-action="loaded" data-docid="${r.docId}">Confirmar carga</button>` : '';
+            r.status === 'Importación' ? `<button type="button" class="pdm-btn primary" data-action="unload" data-docid="${r.docId}">↓ Descargar</button>` :
+            r.status === 'Vacía' ? `<button type="button" class="pdm-btn assignbtn" data-action="assign" data-docid="${r.docId}">＋ Asignar</button>` :
+            r.status === 'Asignada' ? `<button type="button" class="pdm-btn primary" data-action="loaded" data-docid="${r.docId}">Confirmar carga</button>` : '';
 
           const releaseBtn = r.status === 'Asignada'
             ? `<button type="button" class="pdm-btn" data-action="unassign" data-docid="${r.docId}">Liberar</button>`
@@ -2800,7 +2796,7 @@
           { key: 'location', label: 'UBICACIÓN' },
           { key: 'comments', label: 'COMENTARIOS' },
           { key: 'placasInfo', label: 'PLACAS' },
-          { key: 'lastUpdatedTimestamp', label: 'ANTIGÜEDAD EN DÍAS' },
+          { key: 'lastUpdatedTimestamp', label: readOnly ? 'ANTIGÜEDAD EN DÍAS' : 'ANTIGÜEDAD EN DÍAS' },
           ...(readOnly ? [] : [{ key: null, label: 'ACCIONES' }])
         ];
       }
