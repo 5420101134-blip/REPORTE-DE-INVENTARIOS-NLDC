@@ -107,6 +107,13 @@
     }
     .btn-qr:hover { background:#4f46e5; transform:translateY(-2px); }
 
+    .btn-sync-inv {
+      background:#0284c7; color:white; border:none; border-radius:12px; padding:0.5rem 1rem;
+      font-weight:700; cursor:pointer; transition:all 0.2s ease; display:inline-flex; align-items:center; gap:0.4rem;
+      box-shadow:0 4px 12px rgba(2,132,199,0.25); font-size:0.85rem;
+    }
+    .btn-sync-inv:hover { background:#0369a1; transform:translateY(-2px); }
+
     .btn-reset {
       background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:12px; padding:0.5rem 0.9rem;
       font-weight:700; cursor:pointer; transition:all 0.2s ease; display:inline-flex; align-items:center; gap:0.4rem; font-size:0.85rem;
@@ -814,6 +821,7 @@
               <option value="storage">Storage</option>
             </select>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="sync-recorrido-inv-button" class="btn-sync-inv edit-only" style="display:none;">🔄 Actualizar Cajas y QR (MSM / NLDC)</button>
               <button id="scan-qr-button" class="btn-qr edit-only" style="display:none;">📷 Escanear QR</button>
               <button id="print-qr-button" class="btn-qr" style="display:none; background:#4f46e5;">🖨️ Generar Tarjetas QR</button>
               <button id="reset-recorrido-button" class="btn-reset edit-only" style="display:none;">🔄 Reiniciar Estatus</button>
@@ -1125,7 +1133,7 @@
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:2px solid #cbd5e1;">
         <div>
           <h2 style="font-size:1.4rem; font-weight:800; color:#005ac7;">🖨️ Planilla de Tarjetas QR - Medline</h2>
-          <p style="font-size:0.85rem; color:#64748b;">Lista de 80 fichas para pegar en rampa, carpetas o cajas fisicas</p>
+          <p style="font-size:0.85rem; color:#64748b;" id="qr-modal-subtitle">Fichas sincronizadas con los inventarios de MSM y NLDC</p>
         </div>
         <div style="display:flex; gap:0.5rem;">
           <button type="button" class="primary" onclick="window.print()" style="background:#4f46e5;">🖨️ Imprimir / Guardar PDF</button>
@@ -1320,7 +1328,11 @@
     ];
 
     const placasMap = {};
-    rawPlacasData.forEach(item => { placasMap[item.caja] = `${item.placas} ${item.estado}`; });
+    const placasRecordMap = {};
+    rawPlacasData.forEach(item => {
+      placasMap[item.caja] = `${item.placas} ${item.estado}`;
+      placasRecordMap[item.caja] = item;
+    });
 
     const placasReportData = rawPlacasData.map(item => {
       const mod = catalogMSM.includes(item.caja) ? 'MSM' : catalogNLDC.includes(item.caja) ? 'NLDC' : '—';
@@ -2478,20 +2490,158 @@
       }
     }
 
+    // ============================================================
+    // LISTA DINÁMICA DE RECORRIDO DIARIO Y QR (BASE INVENTARIOS MSM / NLDC)
+    // ============================================================
+    function getDynamicRecorridoUniverse() {
+      const msmAndNldcBoxes = boxes.filter(b => b.module === 'MSM' || b.module === 'NLDC');
+      const boxMap = new Map();
+
+      if (msmAndNldcBoxes.length > 0) {
+        msmAndNldcBoxes.forEach(b => {
+          const cleanNum = (b.number || '').trim().toUpperCase();
+          if (!cleanNum) return;
+          const placaInfo = placasRecordMap[cleanNum];
+          boxMap.set(cleanNum, {
+            caja: cleanNum,
+            placas: placaInfo ? placaInfo.placas : 'S/P',
+            estadoPlaca: placaInfo ? placaInfo.estado : '',
+            mfgYear: placaInfo ? placaInfo.mfgYear : '—',
+            make: placaInfo ? placaInfo.make : '—',
+            modulo: b.module
+          });
+        });
+      } else {
+        rawPlacasData.forEach(item => {
+          const mod = catalogMSM.includes(item.caja) ? 'MSM' : catalogNLDC.includes(item.caja) ? 'NLDC' : '—';
+          boxMap.set(item.caja, {
+            caja: item.caja,
+            placas: item.placas,
+            estadoPlaca: item.estado,
+            mfgYear: item.mfgYear || '—',
+            make: item.make || '—',
+            modulo: mod
+          });
+        });
+      }
+
+      return Array.from(boxMap.values()).sort((a, b) =>
+        String(a.caja).localeCompare(String(b.caja), 'es', { numeric: true })
+      );
+    }
+
     function getMergedRecorridoList() {
-      return rawPlacasData.map(item => {
-        const mod = catalogMSM.includes(item.caja) ? 'MSM' : catalogNLDC.includes(item.caja) ? 'NLDC' : '—';
+      const universe = getDynamicRecorridoUniverse();
+      return universe.map(item => {
         const firebaseDoc = recorridoDataMap[`REC_${item.caja}`];
         return {
           id: `REC_${item.caja}`,
           caja: item.caja,
           placas: item.placas,
-          estadoPlaca: item.estado,
-          modulo: mod,
-          estatusRecorrido: firebaseDoc ? firebaseDoc.estatusRecorrido : 'none',
-          comentarios: firebaseDoc ? firebaseDoc.comentarios : ''
+          estadoPlaca: item.estadoPlaca,
+          mfgYear: item.mfgYear,
+          make: item.make,
+          modulo: (firebaseDoc && firebaseDoc.modulo) ? firebaseDoc.modulo : item.modulo,
+          estatusRecorrido: firebaseDoc ? (firebaseDoc.estatusRecorrido || 'none') : 'none',
+          comentarios: firebaseDoc ? (firebaseDoc.comentarios || '') : ''
         };
       });
+    }
+
+    function renderQrCardsGrid() {
+      const gridContainer = document.getElementById('qr-grid');
+      const subtitleEl = document.getElementById('qr-modal-subtitle');
+      if (!gridContainer) return;
+
+      gridContainer.innerHTML = '';
+      const qrUniverse = getDynamicRecorridoUniverse();
+      const countMsm = qrUniverse.filter(x => x.modulo === 'MSM').length;
+      const countNldc = qrUniverse.filter(x => x.modulo === 'NLDC').length;
+
+      if (subtitleEl) {
+        subtitleEl.textContent = `Lista de ${qrUniverse.length} fichas sincronizadas con inventarios (${countMsm} MSM · ${countNldc} NLDC)`;
+      }
+
+      qrUniverse.forEach(item => {
+        const mod = item.modulo || '—';
+        const placaLabel = item.placas && item.placas !== 'S/P'
+          ? `${item.placas}${item.estadoPlaca ? ' ' + item.estadoPlaca : ''}`
+          : 'SIN PLACAS';
+        const fullPayload = `CAJA: ${item.caja}\nMODULO: ${mod}\nPLACAS: ${placaLabel}\nMFG: ${item.mfgYear} (${item.make})`;
+
+        const card = document.createElement('div');
+        card.className = 'qr-card';
+        card.innerHTML = `
+          <h4>CAJA ${esc(item.caja)}</h4>
+          <p>MÓDULO ${esc(mod)} | PLACAS ${esc(item.placas || 'S/P')}</p>
+          <div class="qr-img-box" id="qr-target-${esc(item.caja)}"></div>
+          <p style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">MEDLINE LOGISTICS</p>
+        `;
+        gridContainer.appendChild(card);
+
+        new QRCode(document.getElementById(`qr-target-${item.caja}`), {
+          text: fullPayload,
+          width: 120,
+          height: 120,
+          colorDark : "#00205b",
+          colorLight : "#ffffff",
+          correctLevel : QRCode.CorrectLevel.H
+        });
+      });
+    }
+
+    async function syncRecorridoAndQrFromInventories() {
+      if (isReadOnlyUser()) return;
+      const msmAndNldcBoxes = boxes.filter(b => b.module === 'MSM' || b.module === 'NLDC');
+
+      if (msmAndNldcBoxes.length === 0) {
+        showToast('No hay cajas registradas en los inventarios MSM o NLDC para sincronizar');
+        return;
+      }
+
+      const uniqueByBox = new Map();
+      msmAndNldcBoxes.forEach(b => {
+        const cleanNum = (b.number || '').trim().toUpperCase();
+        if (cleanNum) {
+          uniqueByBox.set(cleanNum, b);
+        }
+      });
+
+      const batch = writeBatch(db);
+      const nowStr = new Date().toLocaleString('es-MX');
+      let nuevasCount = 0;
+
+      uniqueByBox.forEach((b, cleanNum) => {
+        const docId = `REC_${cleanNum}`;
+        const existingRec = recorridoDataMap[docId];
+        if (!existingRec) {
+          nuevasCount++;
+          batch.set(doc(db, "daily_tours", docId), {
+            caja: cleanNum,
+            modulo: b.module,
+            estatusRecorrido: 'none',
+            comentarios: '',
+            updatedBy: currentUser || 'Sistema',
+            updatedAt: nowStr
+          }, { merge: true });
+        } else {
+          batch.set(doc(db, "daily_tours", docId), {
+            caja: cleanNum,
+            modulo: b.module,
+            updatedBy: currentUser || 'Sistema',
+            updatedAt: nowStr
+          }, { merge: true });
+        }
+      });
+
+      await batch.commit();
+      renderTable();
+
+      if (document.getElementById('qr-modal').style.display === 'flex') {
+        renderQrCardsGrid();
+      }
+
+      showToast(`Cajas y QR actualizados desde MSM y NLDC (${uniqueByBox.size} cajas · ${nuevasCount} nuevas)`);
     }
 
     // ============================================================
@@ -2912,6 +3062,7 @@
       const clearBtn = document.getElementById('clear-button');
       const whatsappBtn = document.getElementById('whatsapp-button');
       const resetRecorridoBtn = document.getElementById('reset-recorrido-button');
+      const syncRecorridoInvBtn = document.getElementById('sync-recorrido-inv-button');
       const scanQrBtn = document.getElementById('scan-qr-button');
       const printQrBtn = document.getElementById('print-qr-button');
 
@@ -2980,6 +3131,7 @@
       clearBtn.style.display = (isMov && !readOnly) ? 'inline-block' : 'none';
       whatsappBtn.style.display = isRecorrido ? 'inline-flex' : 'none';
       resetRecorridoBtn.style.display = (isRecorrido && !readOnly) ? 'inline-flex' : 'none';
+      syncRecorridoInvBtn.style.display = (isRecorrido && !readOnly) ? 'inline-flex' : 'none';
       scanQrBtn.style.display = (isRecorrido && !readOnly) ? 'inline-flex' : 'none';
       printQrBtn.style.display = (isRecorrido || isPlacas) ? 'inline-flex' : 'none';
 
@@ -3523,34 +3675,12 @@
       }
     };
 
+    document.getElementById('sync-recorrido-inv-button').onclick = async function() {
+      await syncRecorridoAndQrFromInventories();
+    };
+
     document.getElementById('print-qr-button').onclick = function() {
-      const gridContainer = document.getElementById('qr-grid');
-      gridContainer.innerHTML = '';
-
-      rawPlacasData.forEach(item => {
-        const mod = catalogMSM.includes(item.caja) ? 'MSM' : catalogNLDC.includes(item.caja) ? 'NLDC' : '—';
-        const fullPayload = `CAJA: ${item.caja}\nMODULO: ${mod}\nPLACAS: ${item.placas} ${item.estado}\nMFG: ${item.mfgYear} (${item.make})`;
-
-        const card = document.createElement('div');
-        card.className = 'qr-card';
-        card.innerHTML = `
-          <h4>CAJA ${item.caja}</h4>
-          <p>MÓDULO ${mod} | PLACAS ${item.placas}</p>
-          <div class="qr-img-box" id="qr-target-${item.caja}"></div>
-          <p style="font-size:0.65rem; color:#94a3b8; margin-top:2px;">MEDLINE LOGISTICS</p>
-        `;
-        gridContainer.appendChild(card);
-
-        new QRCode(document.getElementById(`qr-target-${item.caja}`), {
-          text: fullPayload,
-          width: 120,
-          height: 120,
-          colorDark : "#00205b",
-          colorLight : "#ffffff",
-          correctLevel : QRCode.CorrectLevel.H
-        });
-      });
-
+      renderQrCardsGrid();
       document.getElementById('qr-modal').style.display = 'flex';
     };
 
@@ -3576,9 +3706,9 @@
           document.getElementById('camera-modal').style.display = 'none';
 
           let detectedCaja = null;
-          const match = decodedText.match(/\d{6}/);
+          const match = decodedText.match(/CAJA:\s*([A-Z0-9-]+)/i) || decodedText.match(/\d{6}/);
           if (match) {
-            detectedCaja = match[0];
+            detectedCaja = (match[1] || match[0]).trim();
           } else {
             detectedCaja = decodedText.trim();
           }
@@ -3623,11 +3753,13 @@
         document.getElementById('password-reset-modal').style.display = 'none';
 
         const batch = writeBatch(db);
+        const universe = getDynamicRecorridoUniverse();
 
-        rawPlacasData.forEach(item => {
+        universe.forEach(item => {
           const docRef = doc(db, "daily_tours", `REC_${item.caja}`);
           batch.set(docRef, {
             caja: item.caja,
+            modulo: item.modulo,
             estatusRecorrido: 'none',
             comentarios: '',
             updatedBy: currentUser || 'Sistema',
@@ -3860,7 +3992,7 @@
         const currentList = getMergedRecorridoList();
         const headers = ['Caja', 'Placas', 'Módulo', 'Estatus Recorrido', 'Comentarios', 'Inspector'];
         const rows = currentList.map(r => [
-          r.caja, `${r.placas} ${r.estadoPlaca}`, r.modulo,
+          r.caja, `${r.placas} ${r.estadoPlaca}`.trim(), r.modulo,
           r.estatusRecorrido === 'vacia' ? 'Vacía' : r.estatusRecorrido === 'cargada' ? 'Cargada' : (r.estatusRecorrido === 'mantenimiento' || r.estatusRecorrido === 'danos') ? 'Mantenimiento' : r.estatusRecorrido === 'noesta' ? 'No está' : 'Sin registrar',
           r.comentarios || 'Sin observaciones', currentUser || 'Sistema'
         ]);
